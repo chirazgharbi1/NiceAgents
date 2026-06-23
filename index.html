@@ -1,454 +1,518 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NiceAgents – Marketing Augmenté par l'IA</title>
-  <meta name="description" content="NiceAgents – Votre agence marketing augmentée par l'IA. Stratégie, brandbook, planning éditorial, ROI x3.5." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NiceAgents — Agence Marketing 360°</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A96E;--gold-light:#E8C98A;--black:#0A0A0A;--dark2:#1A1A1A;--white:#FAFAF8}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none}
+.cursor{position:fixed;width:12px;height:12px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference}
+.cursor-ring{position:fixed;width:40px;height:40px;border:1.5px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .14s ease;opacity:.6}
+
+/* ═══════════════ VIDEO INTRO OVERLAY ═══════════════ */
+#videoIntro{
+  position:fixed;inset:0;z-index:10000;
+  background:#000;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .6s ease;
+}
+#videoIntro video{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+}
+.intro-skip{
+  position:absolute;bottom:36px;right:40px;
+  padding:11px 28px;
+  background:rgba(201,169,110,.15);
+  border:1px solid rgba(201,169,110,.5);
+  color:var(--gold);
+  font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  border-radius:4px;cursor:none;
+  transition:.3s;backdrop-filter:blur(8px);
+}
+.intro-skip:hover{background:rgba(201,169,110,.3);}
+.intro-logo{
+  position:absolute;top:28px;left:40px;
+  font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:var(--white);
+  opacity:.85;
+}
+.intro-logo span{color:var(--gold);}
+.intro-progress{
+  position:absolute;bottom:0;left:0;
+  height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  width:0%;transition:width .1s linear;
+}
+.intro-mute{
+  position:absolute;bottom:36px;left:40px;
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;
+  cursor:none;transition:.3s;backdrop-filter:blur(8px);
+  color:#fff;font-size:1.1rem;
+}
+.intro-mute:hover{background:rgba(255,255,255,.2);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 5%;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(10,10,10,.96),transparent);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,169,110,.1)}
+.logo{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:var(--white);text-decoration:none}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:34px;list-style:none}
+.nav-links a{color:rgba(250,250,248,.65);text-decoration:none;font-family:'Syne',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;transition:.3s;position:relative;cursor:none}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:.3s}
+.nav-links a:hover{color:var(--gold)}.nav-links a:hover::after{width:100%}
+.nav-cta{padding:9px 26px!important;border:1px solid var(--gold);border-radius:3px}
+.nav-cta::after{display:none!important}.nav-cta:hover{background:var(--gold)!important;color:var(--black)!important}
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(201,169,110,.08),transparent 60%),radial-gradient(ellipse 40% 40% at 20% 80%,rgba(212,68,90,.05),transparent 50%),var(--black)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,169,110,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,.05) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black,transparent)}
+.hero-content{position:relative;z-index:2;padding:100px 5% 0;width:100%;max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.hero-label{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid rgba(201,169,110,.3);border-radius:100px;font-family:'Syne',sans-serif;font-size:.74rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:32px;animation:fadeUp .8s ease both}
+.hdot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:bld 2s ease infinite}
+@keyframes bld{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,5vw,5.5rem);font-weight:900;line-height:1.05;margin-bottom:28px;animation:fadeUp .8s ease .1s both}
+.hero-title em{font-style:italic;background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.2rem;line-height:1.8;color:rgba(250,250,248,.62);font-weight:300;max-width:500px;margin-bottom:48px;animation:fadeUp .8s ease .2s both}
+.hero-sub strong{color:var(--white);font-weight:500}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp .8s ease .3s both}
+.btn-p{display:inline-flex;align-items:center;gap:10px;padding:18px 40px;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--black);font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;border:none;border-radius:4px;cursor:none;text-decoration:none;transition:all .3s;position:relative;overflow:hidden}
+.btn-p::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.2);transform:translateX(-100%);transition:.4s}
+.btn-p:hover::before{transform:translateX(0)}.btn-p:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(201,169,110,.4)}
+.btn-s{display:inline-flex;align-items:center;gap:10px;padding:18px 40px;background:transparent;color:var(--white);font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(250,250,248,.2);border-radius:4px;cursor:none;text-decoration:none;transition:all .3s}
+.btn-s:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+/* STATS */
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(201,169,110,.15);border:1px solid rgba(201,169,110,.15);border-radius:12px;overflow:hidden;animation:fadeUp .8s ease .4s both}
+.stat{background:rgba(26,26,26,.9);padding:32px 26px;transition:.3s;position:relative;overflow:hidden;cursor:none}
+.stat::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,169,110,.08),transparent);opacity:0;transition:.3s}
+.stat:hover::before{opacity:1}.stat:hover{background:rgba(32,32,32,.95)}
+.stat-n{font-family:'Playfair Display',serif;font-size:3.4rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:8px}
+.stat-l{font-size:.88rem;color:rgba(250,250,248,.5);line-height:1.5}
+.stat-l strong{color:rgba(250,250,248,.85);display:block;font-size:.98rem;margin-bottom:3px}
+/* MARQUEE */
+.mq{padding:22px 0;background:linear-gradient(135deg,var(--gold),var(--gold-light));overflow:hidden}
+.mq-track{display:flex;animation:mqAnim 22s linear infinite;white-space:nowrap}
+@keyframes mqAnim{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-item{display:inline-flex;align-items:center;gap:20px;padding:0 32px;font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--black)}
+.mq-dot{width:6px;height:6px;background:rgba(0,0,0,.35);border-radius:50%;flex-shrink:0}
+/* SERVICES */
+.services{padding:120px 5%;max-width:1400px;margin:0 auto}
+.sec-hdr{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:80px;flex-wrap:wrap;gap:24px}
+.sec-tag{font-family:'Syne',sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.sec-tag::before{content:'';width:32px;height:1px;background:var(--gold)}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4vw,4rem);font-weight:900;line-height:1.1}
+.sec-title em{font-style:italic;color:var(--gold)}
+.sec-desc{max-width:360px;color:rgba(250,250,248,.5);font-size:1rem;line-height:1.7;font-weight:300;text-align:right}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(201,169,110,.1);border:1px solid rgba(201,169,110,.1);border-radius:16px 16px 0 0;overflow:hidden}
+.sg2{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:rgba(201,169,110,.1);border:1px solid rgba(201,169,110,.1);border-top:0;border-radius:0 0 16px 16px;overflow:hidden}
+.sc{background:var(--dark2);padding:44px 36px;transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;cursor:none}
+.sc::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transform:scaleX(0);transform-origin:left;transition:.4s}
+.sc:hover{background:#1e1e1e;transform:translateY(-4px)}.sc:hover::after{transform:scaleX(1)}
+.sc-icon{font-size:2.8rem;margin-bottom:20px;display:block;transition:.3s}
+.sc:hover .sc-icon{transform:scale(1.15) rotate(-5deg)}
+.sc-name{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:12px;transition:.3s}
+.sc:hover .sc-name{color:var(--gold)}
+.sc-desc{font-size:.9rem;color:rgba(250,250,248,.5);line-height:1.7;font-weight:300}
+.sc-tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.sc-tag{padding:4px 12px;background:rgba(201,169,110,.07);border:1px solid rgba(201,169,110,.2);border-radius:100px;font-size:.72rem;color:rgba(201,169,110,.8);font-family:'Syne',sans-serif;font-weight:600;letter-spacing:.07em;transition:.3s}
+.sc:hover .sc-tag{background:rgba(201,169,110,.14);border-color:var(--gold)}
+/* FONDATRICES */
+.founders{padding:120px 5%;max-width:1400px;margin:0 auto}
+.founders-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:64px}
+.founder-card{background:linear-gradient(135deg,#141414,#1c1c1c);border:1px solid rgba(201,169,110,.18);border-radius:20px;padding:48px 40px;position:relative;overflow:hidden;transition:all .4s ease;cursor:none}
+.founder-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,169,110,.06),transparent);opacity:0;transition:.4s}
+.founder-card:hover{border-color:rgba(201,169,110,.45);transform:translateY(-6px);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.founder-card:hover::before{opacity:1}
+.founder-avatar{width:100px;height:100px;border-radius:50%;margin-bottom:24px;border:3px solid var(--gold);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.founder-svg{width:100%;height:100%;display:block}
+.founder-name{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;margin-bottom:4px}
+.founder-role{font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.founder-bio{font-size:.95rem;color:rgba(250,250,248,.55);line-height:1.75;font-weight:300}
+.founder-bio strong{color:rgba(250,250,248,.85);font-weight:500}
+.founder-tags{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.founder-tag{padding:5px 14px;background:rgba(201,169,110,.07);border:1px solid rgba(201,169,110,.2);border-radius:100px;font-size:.72rem;color:rgba(201,169,110,.8);font-family:'Syne',sans-serif;font-weight:600;letter-spacing:.07em}
+.founder-card-accent{position:absolute;top:0;right:0;width:120px;height:120px;background:radial-gradient(circle at top right,rgba(201,169,110,.1),transparent 70%);pointer-events:none}
+/* WHY */
+.why{padding:120px 5%;background:linear-gradient(135deg,rgba(201,169,110,.04),transparent 50%)}
+.why-in{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.why-nums{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(201,169,110,.1);border-radius:16px;overflow:hidden}
+.wn{background:var(--dark2);padding:44px 32px;transition:.3s;cursor:none}
+.wn:hover{background:#1e1e1e}
+.bnum{font-family:'Playfair Display',serif;font-size:4.2rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:12px;transition:.3s}
+.wn:hover .bnum{transform:scale(1.05)}
+.bnl{font-size:.9rem;color:rgba(250,250,248,.5);line-height:1.5;font-weight:300}
+.bnl strong{color:var(--white);font-weight:600;display:block;font-size:1rem}
+.why-pts{margin-top:48px;display:flex;flex-direction:column;gap:22px}
+.wp{display:flex;gap:20px;align-items:flex-start;padding:22px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:12px;transition:.3s;cursor:none}
+.wp:hover{background:rgba(201,169,110,.05);border-color:rgba(201,169,110,.2);transform:translateX(8px)}
+.wp-icon{font-size:1.8rem;flex-shrink:0;margin-top:2px}
+.wp-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:5px}
+.wp-text{font-size:.88rem;color:rgba(250,250,248,.5);line-height:1.6;font-weight:300}
+/* CITIES */
+.cities{padding:100px 5%;max-width:1400px;margin:0 auto}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.cc{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;cursor:none;transition:.4s}
+.cc:hover{transform:scale(1.02)}
+.cc-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:8rem;transition:.5s}
+.cc:hover .cc-bg{transform:scale(1.1)}
+.nice-bg{background:linear-gradient(135deg,#1a3a5c,#2d5a8e)}
+.paris-bg{background:linear-gradient(135deg,#2a1a3e,#5c2d8e)}
+.tunis-bg{background:linear-gradient(135deg,#3e2a1a,#c87941)}
+.cc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent 60%)}
+.cc-info{position:absolute;bottom:0;padding:28px;width:100%}
+.cc-name{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;margin-bottom:6px}
+.cc-sub{font-size:.85rem;color:rgba(250,250,248,.6);font-weight:300}
+.cc-badge{position:absolute;top:20px;right:20px;padding:6px 14px;background:rgba(201,169,110,.9);color:var(--black);font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:100px}
+/* AUDIT */
+.audit{padding:120px 5%}
+.audit-in{max-width:1400px;margin:0 auto;background:linear-gradient(135deg,#141414,#1c1c1c);border:1px solid rgba(201,169,110,.2);border-radius:24px;padding:80px;text-align:center;position:relative;overflow:hidden}
+.audit-in::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(201,169,110,.12),transparent 70%);pointer-events:none}
+.audit-badge{display:inline-block;padding:8px 24px;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--black);font-family:'Syne',sans-serif;font-size:.8rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;border-radius:100px;margin-bottom:32px;animation:floatAnim 3s ease-in-out infinite}
+@keyframes floatAnim{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.audit-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,4vw,4rem);font-weight:900;margin-bottom:24px;line-height:1.1}
+.audit-title em{font-style:italic;color:var(--gold)}
+.audit-text{font-size:1.15rem;color:rgba(250,250,248,.6);max-width:600px;margin:0 auto 48px;line-height:1.8;font-weight:300}
+.audit-steps{display:flex;justify-content:center;align-items:center;margin-bottom:56px;flex-wrap:wrap}
+.astep{display:flex;align-items:center;gap:12px}
+.astep-c{width:52px;height:52px;border-radius:50%;background:rgba(201,169,110,.15);border:1px solid rgba(201,169,110,.3);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;color:var(--gold);flex-shrink:0;transition:.3s;cursor:none}
+.astep:hover .astep-c{background:var(--gold);color:var(--black)}
+.astep-l{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:600;white-space:nowrap;padding:0 8px}
+.astep-arr{color:rgba(201,169,110,.4);font-size:1.4rem;padding:0 12px}
+/* FOOTER */
+footer{padding:80px 5% 40px;border-top:1px solid rgba(255,255,255,.06);max-width:1400px;margin:0 auto}
+.ft{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:60px;flex-wrap:wrap;gap:40px}
+.fl{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;margin-bottom:16px}
+.fl span{color:var(--gold)}
+.ft-tag{color:rgba(250,250,248,.4);font-size:.9rem;font-weight:300;max-width:280px;line-height:1.6}
+.fc-title{font-family:'Syne',sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.fc-links{list-style:none;display:flex;flex-direction:column;gap:12px}
+.fc-links a{color:rgba(250,250,248,.5);text-decoration:none;font-size:.9rem;transition:.3s;cursor:none}
+.fc-links a:hover{color:var(--white)}
+.fb{padding-top:32px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.fcp{color:rgba(250,250,248,.3);font-size:.82rem}
+.fcities{display:flex;gap:20px}
+.fcity{color:rgba(250,250,248,.3);font-size:.82rem;display:flex;align-items:center;gap:6px}
+.fdot{width:4px;height:4px;background:var(--gold);border-radius:50%}
+.footer-human{color:rgba(201,169,110,.55);font-size:.82rem;font-style:italic;text-align:center;width:100%;padding:12px 0 0;}
+/* REVEAL */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.rv.vis{opacity:1;transform:translateY(0)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){
+.hero-content,.why-in,.founders-grid{grid-template-columns:1fr;gap:60px}
+.sg{grid-template-columns:1fr 1fr}.sg2,.cg{grid-template-columns:1fr}
+.nav-links{display:none}.audit-in{padding:48px 32px}
+.sec-desc{text-align:left}.sec-hdr{flex-direction:column}
+.intro-logo{font-size:1.1rem;top:18px;left:20px}
+.intro-skip{bottom:24px;right:20px;padding:9px 20px;font-size:.76rem}
+.intro-mute{bottom:24px;left:20px}
+}
+</style>
 </head>
 <body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cring"></div>
 
-  <!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
-  <header class="navbar" role="banner">
-    <div class="nav-inner container">
-      <a href="#" class="logo" aria-label="NiceAgents accueil">
-        <span class="logo-nice">Nice</span><span class="logo-agents">Agents</span>
-      </a>
+<!-- ═══════════════ VIDEO INTRO ═══════════════ -->
+<div id="videoIntro" role="dialog" aria-modal="true" aria-label="Vidéo d'introduction NiceAgents">
+  <video id="introVid" playsinline preload="auto" aria-label="Présentation NiceAgents par Chiraz Gharbi">
+    <source src="intro.mp4" type="video/mp4">
+  </video>
+  <div class="intro-progress" id="introProgress"></div>
+  <div class="intro-logo">Nice<span>Agents</span></div>
+  <button class="intro-mute" id="introMute" aria-label="Activer le son" title="Son">🔇</button>
+  <button class="intro-skip" id="introSkip" aria-label="Passer l'introduction">Passer →</button>
+</div>
 
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="#demo">Démo</a>
-        <a href="#services">Services</a>
-        <a href="#audit">Audit gratuit</a>
-        <a href="#fondatrice">À propos</a>
-      </nav>
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Nice<span>Agents</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#fondatrices">L&rsquo;Agence</a></li>
+    <li><a href="#resultats">Résultats</a></li>
+    <li><a href="#villes">Villes</a></li>
+    <li><a href="#contact" class="nav-cta">Audit Gratuit</a></li>
+  </ul>
+</nav>
 
-      <div class="nav-actions">
-        <!-- Voice command button -->
-        <button class="btn-voice" id="voiceBtn" aria-label="Commande vocale" title="Commande vocale">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
-            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-            <line x1="12" y1="19" x2="12" y2="23"/>
-            <line x1="8" y1="23" x2="16" y2="23"/>
-          </svg>
-        </button>
-
-        <!-- Login modal trigger -->
-        <button class="btn-login" id="loginBtn" aria-haspopup="dialog">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-            <circle cx="12" cy="7" r="4"/>
-          </svg>
-          Connexion
-        </button>
-      </div>
-
-      <button class="nav-burger" id="burgerBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-
-    <!-- Mobile menu -->
-    <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu mobile" hidden>
-      <a href="#demo" class="mobile-link">Démo</a>
-      <a href="#services" class="mobile-link">Services</a>
-      <a href="#audit" class="mobile-link">Audit gratuit</a>
-      <a href="#fondatrice" class="mobile-link">À propos</a>
-      <button class="btn-login mobile-login" id="loginBtnMobile">Connexion</button>
-    </div>
-  </header>
-
-  <!-- ═══════════════════════════════ HERO ════════════════════════════════ -->
-  <section class="hero" aria-labelledby="heroTitle">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="container hero-content">
-      <p class="hero-label">Agence marketing augmentée par l'IA</p>
-      <h1 id="heroTitle">
-        Votre croissance,<br/>
-        <span class="highlight">notre obsession.</span>
-      </h1>
-      <p class="hero-sub">
-        Stratégie, brandbook, planning éditorial et contenu social —<br class="br-desktop"/>
-        livrés en 48h, propulsés par l'intelligence artificielle.
-      </p>
-      <div class="hero-ctas">
-        <a href="#audit" class="btn btn-primary">Obtenir mon audit gratuit</a>
-        <a href="#demo" class="btn btn-ghost">Voir la démo</a>
-      </div>
-      <div class="hero-stats" aria-label="Chiffres clés">
-        <div class="stat">
-          <span class="stat-num">+350%</span>
-          <span class="stat-label">ROI moyen</span>
-        </div>
-        <div class="stat-divider" aria-hidden="true"></div>
-        <div class="stat">
-          <span class="stat-num">15 ans</span>
-          <span class="stat-label">Expertise</span>
-        </div>
-        <div class="stat-divider" aria-hidden="true"></div>
-        <div class="stat">
-          <span class="stat-num">360°</span>
-          <span class="stat-label">Vision</span>
-        </div>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-label"><span class="hdot"></span>Agence Marketing 360° — Online &amp; Offline</div>
+      <h1 class="hero-title">Votre marque.<br><em>Partout.</em><br>Tout le temps.</h1>
+      <p class="hero-sub">De la stratégie digitale à la visibilité terrain, NiceAgents orchestre votre présence avec <strong>précision, créativité et performance mesurable</strong>. Nice · Paris · Tunis.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-p">Audit Gratuit →</a>
+        <a href="#services" class="btn-s">Nos Services</a>
       </div>
     </div>
-  </section>
-
-  <!-- ════════════════════════════ DEMO STEPS ══════════════════════════════ -->
-  <section class="demo-section section" id="demo" aria-labelledby="demoTitle">
-    <div class="container">
-      <p class="section-tag">Comment ça marche</p>
-      <h2 id="demoTitle">Votre démo pas à pas</h2>
-      <p class="section-sub">Découvrez NiceAgents en 4 étapes simples — du brief à la livraison.</p>
-
-      <div class="steps-grid" role="list">
-        <div class="step-card" role="listitem" data-step="1">
-          <div class="step-num" aria-hidden="true">01</div>
-          <div class="step-screen">
-            <div class="screen-bar" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="screen-body">
-              <div class="screen-icon">🔐</div>
-              <p class="screen-label">Accès sécurisé à votre espace</p>
-              <div class="screen-form-preview" aria-hidden="true">
-                <div class="preview-field"><span>Email</span><div class="preview-input">chiraz@niceagents.io</div></div>
-                <div class="preview-field"><span>Mot de passe</span><div class="preview-input">••••••••</div></div>
-              </div>
-            </div>
-          </div>
-          <h3>Connexion</h3>
-          <p>Connectez-vous à votre espace client sécurisé avec vos identifiants personnels.</p>
-        </div>
-
-        <div class="step-card" role="listitem" data-step="2">
-          <div class="step-num" aria-hidden="true">02</div>
-          <div class="step-screen">
-            <div class="screen-bar" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="screen-body">
-              <div class="screen-icon">📋</div>
-              <p class="screen-label">Tableau de bord NiceAgents</p>
-              <div class="dashboard-preview" aria-hidden="true">
-                <div class="dash-item">Stratégie <span class="badge green">✓</span></div>
-                <div class="dash-item">Logo <span class="badge yellow">En cours</span></div>
-                <div class="dash-item">Brandbook <span class="badge yellow">En cours</span></div>
-                <div class="dash-item">Planning éditorial <span class="badge grey">À venir</span></div>
-              </div>
-            </div>
-          </div>
-          <h3>Votre template</h3>
-          <p>Visualisez l'avancement de votre stratégie, brandbook et planning éditorial en temps réel.</p>
-        </div>
-
-        <div class="step-card" role="listitem" data-step="3">
-          <div class="step-num" aria-hidden="true">03</div>
-          <div class="step-screen">
-            <div class="screen-bar" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="screen-body">
-              <div class="screen-icon">📱</div>
-              <p class="screen-label">Planning éditorial social</p>
-              <div class="social-preview" aria-hidden="true">
-                <div class="social-row">
-                  <span class="platform fb">FB</span>
-                  <span>Post + caption Lundi</span>
-                </div>
-                <div class="social-row">
-                  <span class="platform ig">IG</span>
-                  <span>Reel + hashtags Mercredi</span>
-                </div>
-                <div class="social-row">
-                  <span class="platform tt">TK</span>
-                  <span>Vidéo courte Vendredi</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <h3>Contenu social</h3>
-          <p>Photos, captions Facebook & Instagram, vidéos courtes TikTok — prêts à publier.</p>
-        </div>
-
-        <div class="step-card" role="listitem" data-step="4">
-          <div class="step-num" aria-hidden="true">04</div>
-          <div class="step-screen">
-            <div class="screen-bar" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="screen-body">
-              <div class="screen-icon">🚀</div>
-              <p class="screen-label">Résultats & ROI</p>
-              <div class="roi-preview" aria-hidden="true">
-                <div class="roi-bar" style="--w:85%"><span>Engagement</span><div class="roi-fill"></div></div>
-                <div class="roi-bar" style="--w:70%"><span>Portée</span><div class="roi-fill"></div></div>
-                <div class="roi-bar" style="--w:95%"><span>ROI</span><div class="roi-fill"></div></div>
-              </div>
-            </div>
-          </div>
-          <h3>Mesure & croissance</h3>
-          <p>Suivez vos KPIs en direct et observez votre ROI grimper jusqu'à +350%.</p>
-        </div>
-      </div>
-
-      <!-- Demo video section -->
-      <div class="demo-video-wrap" id="demoVideo">
-        <div class="video-placeholder" role="button" tabindex="0" id="videoPlayBtn" aria-label="Lancer la vidéo de démo">
-          <div class="video-overlay">
-            <div class="play-btn" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
-            </div>
-            <p>Voir la démo complète<br/><span>Découvrez NiceAgents en action — de la connexion à la livraison</span></p>
-          </div>
-        </div>
-        <!-- Inline video modal -->
-        <div class="video-modal" id="videoModal" hidden role="dialog" aria-modal="true" aria-label="Vidéo de démo">
-          <div class="video-modal-inner">
-            <button class="video-close" id="videoClose" aria-label="Fermer la vidéo">✕</button>
-            <div class="video-embed">
-              <div class="video-coming-soon">
-                <div class="vc-icon">🎬</div>
-                <p>Vidéo de démo bientôt disponible</p>
-                <span>Nous préparons votre expérience visuelle complète.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════ SERVICES ════════════════════════════════ -->
-  <section class="services-section section" id="services" aria-labelledby="servicesTitle">
-    <div class="container">
-      <p class="section-tag">Ce que nous livrons</p>
-      <h2 id="servicesTitle">Services 360°</h2>
-      <div class="services-grid">
-        <article class="service-card">
-          <div class="service-icon" aria-hidden="true">🎯</div>
-          <h3>Stratégie marketing</h3>
-          <p>Positionnement, personas, messages clés — une stratégie sur mesure alignée sur vos objectifs de croissance.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon" aria-hidden="true">🎨</div>
-          <h3>Identité visuelle & Brandbook</h3>
-          <p>Logo, charte graphique, brandbook complet — une identité cohérente qui inspire confiance et mémorabilité.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon" aria-hidden="true">📅</div>
-          <h3>Planning éditorial</h3>
-          <p>Calendrier éditorial mensuel avec photos, captions Facebook & Instagram et vidéos courtes TikTok.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon" aria-hidden="true">📊</div>
-          <h3>Analytics & ROI</h3>
-          <p>Tableaux de bord en temps réel, suivi des KPIs et optimisation continue pour maximiser votre retour sur investissement.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon" aria-hidden="true">🤖</div>
-          <h3>IA augmentée</h3>
-          <p>Nos agents IA analysent vos données, génèrent des insights et accélèrent la production de contenu x10.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon" aria-hidden="true">🎬</div>
-          <h3>Vidéo & Social</h3>
-          <p>Vidéos courtes percutantes pour TikTok, Reels Instagram et Facebook — format natif, viralité maximale.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════ AUDIT FORM ══════════════════════════════ -->
-  <section class="audit-section section" id="audit" aria-labelledby="auditTitle">
-    <div class="container">
-      <div class="audit-card">
-        <div class="audit-header">
-          <span class="audit-badge">
-            <span class="dot" aria-hidden="true"></span>
-            Disponible pour votre audit gratuit
-          </span>
-          <h2 id="auditTitle">Obtenez votre audit marketing gratuit</h2>
-          <p>En 15 minutes, nous analysons votre présence en ligne et vous proposons un plan d'action concret. Zéro engagement, 100% de valeur.</p>
-        </div>
-
-        <form class="audit-form" id="auditForm" novalidate aria-label="Formulaire d'audit gratuit">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="auditName">Prénom & Nom <span aria-hidden="true">*</span></label>
-              <input type="text" id="auditName" name="name" required autocomplete="name"
-                     placeholder="Marie Dupont" aria-required="true" />
-              <span class="field-error" id="auditNameError" role="alert" aria-live="polite"></span>
-            </div>
-            <div class="form-group">
-              <label for="auditEmail">Email professionnel <span aria-hidden="true">*</span></label>
-              <input type="email" id="auditEmail" name="email" required autocomplete="email"
-                     placeholder="marie@monentreprise.com" aria-required="true" />
-              <span class="field-error" id="auditEmailError" role="alert" aria-live="polite"></span>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="auditCompany">Entreprise</label>
-              <input type="text" id="auditCompany" name="company" autocomplete="organization"
-                     placeholder="Mon Entreprise SAS" />
-            </div>
-            <div class="form-group">
-              <label for="auditBudget">Budget mensuel estimé</label>
-              <select id="auditBudget" name="budget" aria-label="Budget mensuel estimé">
-                <option value="">Sélectionner…</option>
-                <option value="<1k">Moins de 1 000 €</option>
-                <option value="1k-3k">1 000 – 3 000 €</option>
-                <option value="3k-5k">3 000 – 5 000 €</option>
-                <option value=">5k">Plus de 5 000 €</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="auditMessage">Votre défi marketing</label>
-            <textarea id="auditMessage" name="message" rows="3"
-                      placeholder="Décrivez votre situation et vos objectifs en quelques lignes…"
-                      maxlength="500"></textarea>
-            <span class="char-count" id="charCount" aria-live="polite">0 / 500</span>
-          </div>
-          <div class="form-check">
-            <input type="checkbox" id="auditConsent" name="consent" required aria-required="true" />
-            <label for="auditConsent">
-              J'accepte que NiceAgents traite mes données pour me recontacter.
-              <a href="#" aria-label="Lire la politique de confidentialité">Politique de confidentialité</a>
-            </label>
-            <span class="field-error" id="auditConsentError" role="alert" aria-live="polite"></span>
-          </div>
-          <button type="submit" class="btn btn-primary btn-full" id="auditSubmit">
-            Demander mon audit gratuit
-          </button>
-          <div class="form-success" id="formSuccess" hidden role="status" aria-live="polite">
-            <span>✓</span> Merci ! Nous vous recontactons sous 24h.
-          </div>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════ FONDATRICE ══════════════════════════════ -->
-  <section class="fondatrice-section section" id="fondatrice" aria-labelledby="fondatriceTitle">
-    <div class="container fondatrice-inner">
-      <div class="fondatrice-card">
-        <div class="fondatrice-photo-wrap">
-          <div class="fondatrice-photo-placeholder" aria-label="Photo de Chiraz Gharbi">CG</div>
-        </div>
-        <div class="fondatrice-info">
-          <p class="fondatrice-role">Fondatrice · NiceAgents</p>
-          <h2 id="fondatriceTitle">Chiraz Gharbi</h2>
-          <p class="fondatrice-title-tag">Directrice Marketing</p>
-          <blockquote class="fondatrice-quote">
-            "À une nouvelle dimension du marketing, augmentée grâce à l'IA.<br/>
-            Votre croissance, notre obsession."
-          </blockquote>
-          <p class="fondatrice-bio">
-            Avec 15 ans d'expertise en marketing stratégique et une vision 360° de la croissance des marques,
-            Chiraz a fondé NiceAgents pour démocratiser le marketing de haut niveau grâce à l'intelligence artificielle.
-          </p>
-          <div class="fondatrice-stats">
-            <div class="f-stat"><span class="f-stat-num">+350%</span><span>ROI moyen</span></div>
-            <div class="f-stat"><span class="f-stat-num">15 ans</span><span>Expertise</span></div>
-            <div class="f-stat"><span class="f-stat-num">360°</span><span>Vision</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
-  <footer class="footer" role="contentinfo">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <a href="#" class="logo footer-logo" aria-label="NiceAgents accueil">
-          <span class="logo-nice">Nice</span><span class="logo-agents">Agents</span>
-        </a>
-        <p class="footer-tagline">Marketing augmenté par l'IA</p>
-      </div>
-      <div class="footer-links" aria-label="Liens du pied de page">
-        <a href="#demo">Démo</a>
-        <a href="#services">Services</a>
-        <a href="#audit">Audit gratuit</a>
-        <a href="#fondatrice">À propos</a>
-        <a href="#">Mentions légales</a>
-        <a href="#">Confidentialité</a>
-      </div>
-      <div class="footer-bottom">
-        <p class="footer-human">
-          🧠 Site pensé par l'humain, généré par l'IA
-        </p>
-        <p class="footer-copy">© 2026 NiceAgents. Tous droits réservés.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ════════════════════════════ LOGIN MODAL ═════════════════════════════ -->
-  <div class="modal-overlay" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
-    <div class="modal-box">
-      <button class="modal-close" id="loginClose" aria-label="Fermer">✕</button>
-      <div class="modal-header">
-        <div class="modal-logo" aria-hidden="true">
-          <span class="logo-nice">Nice</span><span class="logo-agents">Agents</span>
-        </div>
-        <h2 id="loginModalTitle">Connexion à votre espace</h2>
-      </div>
-      <form class="login-form" id="loginForm" novalidate aria-label="Formulaire de connexion">
-        <div class="form-group">
-          <label for="loginEmail">Email</label>
-          <input type="email" id="loginEmail" name="email" required autocomplete="username"
-                 placeholder="vous@exemple.com" aria-required="true" />
-          <span class="field-error" id="loginEmailError" role="alert" aria-live="polite"></span>
-        </div>
-        <div class="form-group password-group">
-          <label for="loginPassword">Mot de passe</label>
-          <div class="password-wrap">
-            <input type="password" id="loginPassword" name="password" required autocomplete="current-password"
-                   placeholder="••••••••" aria-required="true" minlength="8" />
-            <button type="button" class="toggle-pwd" id="togglePwd" aria-label="Afficher/masquer le mot de passe">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-              </svg>
-            </button>
-          </div>
-          <span class="field-error" id="loginPasswordError" role="alert" aria-live="polite"></span>
-        </div>
-        <div class="form-options">
-          <label class="remember-me">
-            <input type="checkbox" name="remember" /> Se souvenir de moi
-          </label>
-          <a href="#" class="forgot-link">Mot de passe oublié ?</a>
-        </div>
-        <button type="submit" class="btn btn-primary btn-full">Se connecter</button>
-        <div class="login-divider" aria-hidden="true"><span>ou</span></div>
-        <p class="login-signup">Pas encore client ? <a href="#audit">Demandez votre audit gratuit</a></p>
-      </form>
+    <div class="hero-stats rv">
+      <div class="stat"><div class="stat-n">+350%</div><div class="stat-l"><strong>ROI moyen</strong>campagnes digitales</div></div>
+      <div class="stat"><div class="stat-n">15 ans</div><div class="stat-l"><strong>d'expertise</strong>marketing digital</div></div>
+      <div class="stat"><div class="stat-n">3</div><div class="stat-l"><strong>marchés actifs</strong>Nice · Paris · Tunis</div></div>
+      <div class="stat"><div class="stat-n">360°</div><div class="stat-l"><strong>vision marketing</strong>Online &amp; Offline</div></div>
     </div>
   </div>
-  <div class="modal-backdrop" id="modalBackdrop" hidden aria-hidden="true"></div>
+</section>
 
-  <!-- ══════════════════════════ VOICE FEEDBACK ═════════════════════════════ -->
-  <div class="voice-toast" id="voiceToast" hidden role="status" aria-live="polite">
-    <span class="voice-mic-anim" aria-hidden="true">🎙️</span>
-    <span id="voiceToastText">En écoute…</span>
+<!-- MARQUEE -->
+<div class="mq">
+  <div class="mq-track">
+    <span class="mq-item"><span class="mq-dot"></span>Stratégie Digitale</span><span class="mq-item"><span class="mq-dot"></span>Social Media</span><span class="mq-item"><span class="mq-dot"></span>Campagnes Ads</span><span class="mq-item"><span class="mq-dot"></span>Affichage &amp; OOH</span><span class="mq-item"><span class="mq-dot"></span>Brand Identity</span><span class="mq-item"><span class="mq-dot"></span>SEO &amp; SEA</span><span class="mq-item"><span class="mq-dot"></span>TV &amp; Radio</span><span class="mq-item"><span class="mq-dot"></span>Print &amp; Presse</span><span class="mq-item"><span class="mq-dot"></span>Influence &amp; Content</span><span class="mq-item"><span class="mq-dot"></span>Analytics &amp; Data</span><span class="mq-item"><span class="mq-dot"></span>Stratégie Digitale</span><span class="mq-item"><span class="mq-dot"></span>Social Media</span><span class="mq-item"><span class="mq-dot"></span>Campagnes Ads</span><span class="mq-item"><span class="mq-dot"></span>Affichage &amp; OOH</span><span class="mq-item"><span class="mq-dot"></span>Brand Identity</span><span class="mq-item"><span class="mq-dot"></span>SEO &amp; SEA</span><span class="mq-item"><span class="mq-dot"></span>TV &amp; Radio</span><span class="mq-item"><span class="mq-dot"></span>Print &amp; Presse</span><span class="mq-item"><span class="mq-dot"></span>Influence &amp; Content</span><span class="mq-item"><span class="mq-dot"></span>Analytics &amp; Data</span>
   </div>
+</div>
 
-  <!-- ══════════════════════════ VALIDATION TOOLTIP ════════════════════════ -->
-  <div class="validation-bubble" id="validationBubble" hidden role="tooltip"></div>
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="sec-hdr rv">
+    <div><div class="sec-tag">Ce que nous faisons</div><h2 class="sec-title">Marketing <em>intégré</em><br>à 360 degrés</h2></div>
+    <p class="sec-desc">Du clic à l'affichage, de la stratégie à l'exécution — un partenaire unique pour toutes vos ambitions.</p>
+  </div>
+  <div class="sg rv">
+    <div class="sc"><span class="sc-icon">📱</span><div class="sc-name">Social Media &amp; Contenu</div><div class="sc-desc">Stratégie éditoriale, création de contenu et gestion de communauté qui génèrent engagement et notoriété sur tous les réseaux sociaux.</div><div class="sc-tags"><span class="sc-tag">Instagram</span><span class="sc-tag">TikTok</span><span class="sc-tag">Facebook</span><span class="sc-tag">X</span><span class="sc-tag">LinkedIn</span></div></div>
+    <div class="sc"><span class="sc-icon">🎯</span><div class="sc-name">Publicité &amp; Media Buying</div><div class="sc-desc">Campagnes performantes avec ciblage ultra-précis, optimisation continue et maximisation du ROI sur chaque euro investi.</div><div class="sc-tags"><span class="sc-tag">Meta Ads</span><span class="sc-tag">Google Ads</span><span class="sc-tag">TikTok Ads</span><span class="sc-tag">Retargeting</span></div></div>
+    <div class="sc"><span class="sc-icon">🌐</span><div class="sc-name">Sites Web &amp; SEO</div><div class="sc-desc">Conception et développement de sites à fort taux de conversion, optimisés pour le référencement naturel et l'expérience utilisateur.</div><div class="sc-tags"><span class="sc-tag">Web Design</span><span class="sc-tag">SEO</span><span class="sc-tag">UX/UI</span><span class="sc-tag">E-commerce</span></div></div>
+  </div>
+  <div class="sg2 rv">
+    <div class="sc"><span class="sc-icon">📺</span><div class="sc-name">TV · Radio · Print</div><div class="sc-desc">Conception et diffusion de campagnes offline avec impact maximal — spots TV, messages radio, supports print premium.</div><div class="sc-tags"><span class="sc-tag">Spots TV</span><span class="sc-tag">Radio</span><span class="sc-tag">Presse</span><span class="sc-tag">Magazines</span></div></div>
+    <div class="sc"><span class="sc-icon">🏙️</span><div class="sc-name">Affichage &amp; Out-of-Home</div><div class="sc-desc">Visibilité terrain dans les zones à fort trafic — panneaux urbains, CLV, mobilier urbain et affichage digital sur nos trois marchés.</div><div class="sc-tags"><span class="sc-tag">Panneaux 4x3</span><span class="sc-tag">CLV</span><span class="sc-tag">DOOH</span><span class="sc-tag">Aéroports</span></div></div>
+  </div>
+</section>
 
-  <!-- ══════════════════════════ SCROLL-TO-TOP ═════════════════════════════ -->
-  <button class="scroll-top" id="scrollTop" aria-label="Remonter en haut de page" hidden>
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <polyline points="18 15 12 9 6 15"/>
-    </svg>
-  </button>
+<!-- FONDATRICES -->
+<section class="founders" id="fondatrices">
+  <div class="sec-hdr rv">
+    <div><div class="sec-tag">L'équipe fondatrice</div><h2 class="sec-title">Deux expertes.<br><em>Une vision.</em></h2></div>
+    <p class="sec-desc">NiceAgents est né de la rencontre de deux expertises complémentaires au service de votre croissance.</p>
+  </div>
+  <div class="founders-grid rv">
+    <!-- CHIRAZ -->
+    <div class="founder-card">
+      <div class="founder-card-accent"></div>
+      <div class="founder-avatar">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="founder-svg">
+          <defs>
+            <clipPath id="fc1"><circle cx="50" cy="50" r="48"/></clipPath>
+            <radialGradient id="sk1" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#dba882"/><stop offset="100%" stop-color="#c49068"/></radialGradient>
+          </defs>
+          <circle cx="50" cy="50" r="48" fill="#ede5da"/>
+          <ellipse cx="50" cy="108" rx="45" ry="32" fill="#f5f5f5" clip-path="url(#fc1)"/>
+          <path d="M28 80 Q38 70 50 67 L49 110 L15 110Z" fill="#eee" clip-path="url(#fc1)"/>
+          <path d="M72 80 Q62 70 50 67 L51 110 L85 110Z" fill="#eee" clip-path="url(#fc1)"/>
+          <path d="M40 80 Q50 75 60 80 L60 98 L40 98Z" fill="#111" clip-path="url(#fc1)"/>
+          <rect x="43" y="60" width="14" height="18" rx="6" fill="url(#sk1)" clip-path="url(#fc1)"/>
+          <ellipse cx="50" cy="46" rx="19" ry="21" fill="url(#sk1)"/>
+          <ellipse cx="50" cy="30" rx="20" ry="13" fill="#4a2e12"/>
+          <path d="M31 34 Q24 52 25 70 Q26 80 28 88" stroke="#4a2e12" stroke-width="13" fill="none" stroke-linecap="round" clip-path="url(#fc1)"/>
+          <path d="M69 34 Q76 52 75 70 Q74 80 72 88" stroke="#4a2e12" stroke-width="13" fill="none" stroke-linecap="round" clip-path="url(#fc1)"/>
+          <path d="M38 27 Q50 23 62 27" stroke="#7a5025" stroke-width="2" fill="none" opacity=".4"/>
+          <path d="M37 41 Q43 38 47 40" stroke="#2d1a08" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M53 40 Q57 38 63 41" stroke="#2d1a08" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="42" cy="45" rx="5.5" ry="4" fill="white"/>
+          <ellipse cx="58" cy="45" rx="5.5" ry="4" fill="white"/>
+          <circle cx="42" cy="45" r="3.2" fill="#1e0e04"/>
+          <circle cx="58" cy="45" r="3.2" fill="#1e0e04"/>
+          <circle cx="43" cy="43.5" r="1.1" fill="white"/>
+          <circle cx="59" cy="43.5" r="1.1" fill="white"/>
+          <path d="M37 42 Q42 40 47 42" stroke="#111" stroke-width="1.3" fill="none"/>
+          <path d="M53 42 Q58 40 63 42" stroke="#111" stroke-width="1.3" fill="none"/>
+          <path d="M48 50 Q50 54 52 50" stroke="#b8855a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M42 58 Q46 55 50 56 Q54 55 58 58 Q54 62 50 62 Q46 62 42 58Z" fill="#b87060"/>
+          <circle cx="30" cy="51" r="2.5" fill="#C9A96E"/>
+          <line x1="30" y1="53.5" x2="30" y2="59" stroke="#C9A96E" stroke-width="1"/>
+          <ellipse cx="30" cy="62" rx="2.8" ry="3.2" fill="#f0ece4" stroke="#C9A96E" stroke-width=".8"/>
+          <circle cx="70" cy="51" r="2.5" fill="#C9A96E"/>
+          <line x1="70" y1="53.5" x2="70" y2="59" stroke="#C9A96E" stroke-width="1"/>
+          <ellipse cx="70" cy="62" rx="2.8" ry="3.2" fill="#f0ece4" stroke="#C9A96E" stroke-width=".8"/>
+        </svg>
+      </div>
+      <div class="founder-name">Chiraz Gharbi</div>
+      <div class="founder-role">Co-fondatrice &amp; Directrice Générale</div>
+      <p class="founder-bio">Experte en <strong>stratégie marketing globale</strong> et en développement d'affaires, Chiraz pilote la vision 360° de NiceAgents. Son approche alliant <strong>rigueur analytique et créativité</strong> a permis à de nombreuses entreprises d'accélérer leur croissance sur les marchés européens et maghrébins. Passionnée par l'IA appliquée au marketing, elle guide les clients vers des stratégies augmentées et mesurables.</p>
+      <div class="founder-tags">
+        <span class="founder-tag">Stratégie 360°</span>
+        <span class="founder-tag">Business Dev</span>
+        <span class="founder-tag">IA &amp; Marketing</span>
+        <span class="founder-tag">Nice · Paris · Tunis</span>
+      </div>
+    </div>
+    <!-- HANEN -->
+    <div class="founder-card">
+      <div class="founder-card-accent"></div>
+      <div class="founder-avatar">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="founder-svg">
+          <defs>
+            <clipPath id="fc2"><circle cx="50" cy="50" r="48"/></clipPath>
+            <radialGradient id="sk2" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#d4a07a"/><stop offset="100%" stop-color="#be8860"/></radialGradient>
+          </defs>
+          <circle cx="50" cy="50" r="48" fill="#1e1e1e"/>
+          <ellipse cx="50" cy="108" rx="45" ry="32" fill="#c8d8e8" clip-path="url(#fc2)"/>
+          <line x1="35" y1="76" x2="35" y2="100" stroke="#94b4cc" stroke-width="2.5" clip-path="url(#fc2)"/>
+          <line x1="42" y1="74" x2="42" y2="100" stroke="#94b4cc" stroke-width="2.5" clip-path="url(#fc2)"/>
+          <line x1="49" y1="73" x2="49" y2="100" stroke="#94b4cc" stroke-width="2.5" clip-path="url(#fc2)"/>
+          <line x1="56" y1="73" x2="56" y2="100" stroke="#94b4cc" stroke-width="2.5" clip-path="url(#fc2)"/>
+          <line x1="63" y1="74" x2="63" y2="100" stroke="#94b4cc" stroke-width="2.5" clip-path="url(#fc2)"/>
+          <line x1="70" y1="76" x2="70" y2="100" stroke="#94b4cc" stroke-width="2.5" clip-path="url(#fc2)"/>
+          <rect x="43" y="60" width="14" height="18" rx="6" fill="url(#sk2)" clip-path="url(#fc2)"/>
+          <ellipse cx="50" cy="46" rx="19" ry="21" fill="url(#sk2)"/>
+          <ellipse cx="50" cy="29" rx="21" ry="14" fill="#111"/>
+          <path d="M30 33 Q22 52 24 70 Q25 80 27 88" stroke="#111" stroke-width="14" fill="none" stroke-linecap="round" clip-path="url(#fc2)"/>
+          <path d="M70 33 Q78 52 76 70 Q75 80 73 88" stroke="#111" stroke-width="14" fill="none" stroke-linecap="round" clip-path="url(#fc2)"/>
+          <path d="M37 25 Q50 20 63 25" stroke="#333" stroke-width="2" fill="none" opacity=".5"/>
+          <path d="M36 40 Q43 37 47 39" stroke="#1a0a00" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M53 39 Q57 37 64 40" stroke="#1a0a00" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="42" cy="44" rx="6" ry="4.5" fill="white"/>
+          <ellipse cx="58" cy="44" rx="6" ry="4.5" fill="white"/>
+          <circle cx="42" cy="44" r="3.5" fill="#1a0a00"/>
+          <circle cx="58" cy="44" r="3.5" fill="#1a0a00"/>
+          <circle cx="43" cy="42.5" r="1.2" fill="white"/>
+          <circle cx="59" cy="42.5" r="1.2" fill="white"/>
+          <path d="M36 41 Q42 38 48 41" stroke="#111" stroke-width="1.5" fill="none"/>
+          <path d="M52 41 Q58 38 64 41" stroke="#111" stroke-width="1.5" fill="none"/>
+          <path d="M48 50 Q50 55 52 50" stroke="#a87050" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M41 58 Q45 54 50 55 Q55 54 59 58 Q55 63 50 63 Q45 63 41 58Z" fill="#cc2244"/>
+          <path d="M41 58 Q45 54 50 55 Q55 54 59 58" stroke="#aa1133" stroke-width=".8" fill="none"/>
+          <circle cx="29" cy="50" r="7" stroke="#c0c0c0" stroke-width="2.5" fill="none"/>
+          <circle cx="71" cy="50" r="7" stroke="#c0c0c0" stroke-width="2.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="founder-name">Hanen Ben Hriz</div>
+      <div class="founder-role">Co-fondatrice &amp; Directrice Digital</div>
+      <p class="founder-bio">Forte de <strong>15 ans d'expérience en marketing digital</strong>, Hanen est l'architecte des stratégies digitales de NiceAgents. Maîtresse de la <strong>performance média, du social selling et de l'optimisation ROI</strong>, elle transforme chaque budget publicitaire en véritable levier de croissance. Spécialiste reconnue du marché tunisien et méditerranéen, elle pense chaque campagne avec rigueur data et instinct créatif.</p>
+      <div class="founder-tags">
+        <span class="founder-tag">15 ans Digital</span>
+        <span class="founder-tag">Performance Media</span>
+        <span class="founder-tag">ROI &amp; Data</span>
+        <span class="founder-tag">Social Selling</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <script src="app.js"></script>
+<!-- WHY -->
+<section class="why" id="resultats">
+  <div class="why-in">
+    <div class="why-nums rv">
+      <div class="wn"><div class="bnum">+350%</div><div class="bnl"><strong>ROI moyen</strong>campagnes digitales optimisées</div></div>
+      <div class="wn"><div class="bnum">15 ans</div><div class="bnl"><strong>d'expertise terrain</strong>marketing digital &amp; stratégique</div></div>
+      <div class="wn"><div class="bnum">3×</div><div class="bnl"><strong>plus de visibilité</strong>avec une stratégie 360° intégrée</div></div>
+      <div class="wn"><div class="bnum">€€€</div><div class="bnl"><strong>Tarifs attractifs</strong>accessibles à toutes les ambitions</div></div>
+    </div>
+    <div class="rv">
+      <div class="sec-tag">Pourquoi NiceAgents</div>
+      <h2 class="sec-title">L'expertise grande<br>agence. <em>Les prix</em><br>qui changent tout.</h2>
+      <div class="why-pts">
+        <div class="wp"><span class="wp-icon">🚀</span><div><div class="wp-title">Stratégie data-driven</div><div class="wp-text">Chaque décision marketing s'appuie sur des données réelles — analyse de marché, KPIs précis, reporting transparent.</div></div></div>
+        <div class="wp"><span class="wp-icon">🤖</span><div><div class="wp-title">Marketing augmenté par l'IA</div><div class="wp-text">Nous intégrons l'intelligence artificielle dans nos outils de création, de ciblage et d'optimisation pour maximiser chaque levier.</div></div></div>
+        <div class="wp"><span class="wp-icon">🌍</span><div><div class="wp-title">Présence 3 marchés</div><div class="wp-text">Nice, Paris, Tunis — une expertise locale dans chaque marché, une vision globale cohérente pour votre marque.</div></div></div>
+        <div class="wp"><span class="wp-icon">💎</span><div><div class="wp-title">Accompagnement de bout en bout</div><div class="wp-text">De l'audit initial au suivi des performances, votre partenaire sur toute la chaîne de valeur marketing — sans sous-traitance.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CITIES -->
+<section class="cities" id="villes">
+  <div class="sec-hdr rv">
+    <div><div class="sec-tag">Nos marchés</div><h2 class="sec-title">Trois villes.<br><em>Une vision.</em></h2></div>
+    <p class="sec-desc">Présents sur trois marchés stratégiques pour accompagner votre développement local et international.</p>
+  </div>
+  <div class="cg rv">
+    <div class="cc"><div class="cc-bg nice-bg">🌊</div><div class="cc-ov"></div><span class="cc-badge">Siège</span><div class="cc-info"><div class="cc-name">Nice</div><div class="cc-sub">Côte d'Azur · Marché Premium</div></div></div>
+    <div class="cc"><div class="cc-bg paris-bg">🗼</div><div class="cc-ov"></div><span class="cc-badge">Hub National</span><div class="cc-info"><div class="cc-name">Paris</div><div class="cc-sub">Île-de-France · Marché National</div></div></div>
+    <div class="cc"><div class="cc-bg tunis-bg">🌙</div><div class="cc-ov"></div><span class="cc-badge">International</span><div class="cc-info"><div class="cc-name">Tunis</div><div class="cc-sub">Maghreb · Marché Émergent</div></div></div>
+  </div>
+</section>
+
+<!-- AUDIT -->
+<section class="audit" id="contact">
+  <div class="audit-in rv">
+    <div class="audit-badge">✨ 100% Gratuit — Sans Engagement</div>
+    <h2 class="audit-title">Votre audit marketing<br><em>offert</em> en 48h</h2>
+    <p class="audit-text">Nos expertes analysent votre présence, identifient les leviers de croissance et vous remettent un plan d'action concret — sans frais, sans engagement.</p>
+    <div class="audit-steps">
+      <div class="astep"><div class="astep-c">01</div><div class="astep-l">Prise de contact</div></div><span class="astep-arr">→</span>
+      <div class="astep"><div class="astep-c">02</div><div class="astep-l">Audit express</div></div><span class="astep-arr">→</span>
+      <div class="astep"><div class="astep-c">03</div><div class="astep-l">Plan d'action</div></div><span class="astep-arr">→</span>
+      <div class="astep"><div class="astep-c">04</div><div class="astep-l">On accélère</div></div>
+    </div>
+    <a href="mailto:contact@niceagents.fr" class="btn-p" style="font-size:1rem;padding:20px 56px;">Demander mon audit gratuit →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div><div class="fl">Nice<span>Agents</span></div><p class="ft-tag">Agence marketing 360° augmentée par l'IA. Online &amp; Offline. Nice · Paris · Tunis.</p></div>
+    <div><div class="fc-title">Services</div><ul class="fc-links"><li><a href="#">Social Media &amp; Contenu</a></li><li><a href="#">Publicité &amp; Media Buying</a></li><li><a href="#">Sites Web &amp; SEO</a></li><li><a href="#">TV · Radio · Print</a></li><li><a href="#">Affichage &amp; OOH</a></li></ul></div>
+    <div><div class="fc-title">Agence</div><ul class="fc-links"><li><a href="#">À propos</a></li><li><a href="#">Chiraz Gharbi</a></li><li><a href="#">Hanen Ben Hriz</a></li><li><a href="#">Références</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div><div class="fc-title">Contact</div><ul class="fc-links"><li><a href="#">contact@niceagents.fr</a></li><li><a href="#">+33 (0)4 XX XX XX XX</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">Instagram</a></li></ul></div>
+  </div>
+  <div class="fb">
+    <span class="fcp">&copy; 2026 NiceAgents — Chiraz Gharbi &amp; Hanen Ben Hriz</span>
+    <div class="fcities"><span class="fcity"><span class="fdot"></span>Nice</span><span class="fcity"><span class="fdot"></span>Paris</span><span class="fcity"><span class="fdot"></span>Tunis</span></div>
+  </div>
+  <p class="footer-human">🧠 Site pensé par l'humain, généré par l'IA</p>
+</footer>
+
+<script>
+/* ─── Custom cursor ─── */
+const cur=document.getElementById('cursor'),crng=document.getElementById('cring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;crng.style.left=rx+'px';crng.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.sc,.stat,.wp,.cc,.wn,.founder-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='20px';cur.style.height='20px';crng.style.width='60px';crng.style.height='60px';crng.style.opacity='.3';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='12px';cur.style.height='12px';crng.style.width='40px';crng.style.height='40px';crng.style.opacity='.6';});
+});
+
+/* ─── Video intro ─── */
+const introWrap = document.getElementById('videoIntro');
+const vid       = document.getElementById('introVid');
+const skipBtn   = document.getElementById('introSkip');
+const muteBtn   = document.getElementById('introMute');
+const progress  = document.getElementById('introProgress');
+
+/* Autoplay muted (browser policy) then unmute on user interaction */
+vid.muted = true;
+vid.play().catch(()=>{});
+
+muteBtn.addEventListener('click', ()=>{
+  vid.muted = !vid.muted;
+  muteBtn.textContent = vid.muted ? '🔇' : '🔊';
+  muteBtn.setAttribute('aria-label', vid.muted ? 'Activer le son' : 'Couper le son');
+});
+
+vid.addEventListener('timeupdate', ()=>{
+  if(!vid.duration) return;
+  progress.style.width = (vid.currentTime / vid.duration * 100) + '%';
+});
+
+function closeIntro(){
+  introWrap.style.opacity = '0';
+  vid.pause();
+  setTimeout(()=>{ introWrap.style.display='none'; document.body.style.overflow=''; }, 600);
+}
+
+vid.addEventListener('ended', closeIntro);
+skipBtn.addEventListener('click', closeIntro);
+
+/* Keyboard accessibility */
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape' && introWrap.style.display !== 'none') closeIntro();
+});
+
+/* ─── Scroll reveal ─── */
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:0.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+</script>
 </body>
 </html>
