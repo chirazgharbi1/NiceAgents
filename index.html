@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NiceAgents – Marketing Augmenté par l'IA</title>
+  <meta name="description" content="NiceAgents – Votre agence marketing augmentée par l'IA. Stratégie, brandbook, planning éditorial, ROI x3.5." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+  <header class="navbar" role="banner">
+    <div class="nav-inner container">
+      <a href="#" class="logo" aria-label="NiceAgents accueil">
+        <span class="logo-nice">Nice</span><span class="logo-agents">Agents</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#demo">Démo</a>
+        <a href="#services">Services</a>
+        <a href="#audit">Audit gratuit</a>
+        <a href="#fondatrice">À propos</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Voice command button -->
+        <button class="btn-voice" id="voiceBtn" aria-label="Commande vocale" title="Commande vocale">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+        </button>
+
+        <!-- Login modal trigger -->
+        <button class="btn-login" id="loginBtn" aria-haspopup="dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          Connexion
+        </button>
+      </div>
+
+      <button class="nav-burger" id="burgerBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu mobile" hidden>
+      <a href="#demo" class="mobile-link">Démo</a>
+      <a href="#services" class="mobile-link">Services</a>
+      <a href="#audit" class="mobile-link">Audit gratuit</a>
+      <a href="#fondatrice" class="mobile-link">À propos</a>
+      <button class="btn-login mobile-login" id="loginBtnMobile">Connexion</button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════ HERO ════════════════════════════════ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <p class="hero-label">Agence marketing augmentée par l'IA</p>
+      <h1 id="heroTitle">
+        Votre croissance,<br/>
+        <span class="highlight">notre obsession.</span>
+      </h1>
+      <p class="hero-sub">
+        Stratégie, brandbook, planning éditorial et contenu social —<br class="br-desktop"/>
+        livrés en 48h, propulsés par l'intelligence artificielle.
+      </p>
+      <div class="hero-ctas">
+        <a href="#audit" class="btn btn-primary">Obtenir mon audit gratuit</a>
+        <a href="#demo" class="btn btn-ghost">Voir la démo</a>
+      </div>
+      <div class="hero-stats" aria-label="Chiffres clés">
+        <div class="stat">
+          <span class="stat-num">+350%</span>
+          <span class="stat-label">ROI moyen</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat-num">15 ans</span>
+          <span class="stat-label">Expertise</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat-num">360°</span>
+          <span class="stat-label">Vision</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════ DEMO STEPS ══════════════════════════════ -->
+  <section class="demo-section section" id="demo" aria-labelledby="demoTitle">
+    <div class="container">
+      <p class="section-tag">Comment ça marche</p>
+      <h2 id="demoTitle">Votre démo pas à pas</h2>
+      <p class="section-sub">Découvrez NiceAgents en 4 étapes simples — du brief à la livraison.</p>
+
+      <div class="steps-grid" role="list">
+        <div class="step-card" role="listitem" data-step="1">
+          <div class="step-num" aria-hidden="true">01</div>
+          <div class="step-screen">
+            <div class="screen-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="screen-body">
+              <div class="screen-icon">🔐</div>
+              <p class="screen-label">Accès sécurisé à votre espace</p>
+              <div class="screen-form-preview" aria-hidden="true">
+                <div class="preview-field"><span>Email</span><div class="preview-input">chiraz@niceagents.io</div></div>
+                <div class="preview-field"><span>Mot de passe</span><div class="preview-input">••••••••</div></div>
+              </div>
+            </div>
+          </div>
+          <h3>Connexion</h3>
+          <p>Connectez-vous à votre espace client sécurisé avec vos identifiants personnels.</p>
+        </div>
+
+        <div class="step-card" role="listitem" data-step="2">
+          <div class="step-num" aria-hidden="true">02</div>
+          <div class="step-screen">
+            <div class="screen-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="screen-body">
+              <div class="screen-icon">📋</div>
+              <p class="screen-label">Tableau de bord NiceAgents</p>
+              <div class="dashboard-preview" aria-hidden="true">
+                <div class="dash-item">Stratégie <span class="badge green">✓</span></div>
+                <div class="dash-item">Logo <span class="badge yellow">En cours</span></div>
+                <div class="dash-item">Brandbook <span class="badge yellow">En cours</span></div>
+                <div class="dash-item">Planning éditorial <span class="badge grey">À venir</span></div>
+              </div>
+            </div>
+          </div>
+          <h3>Votre template</h3>
+          <p>Visualisez l'avancement de votre stratégie, brandbook et planning éditorial en temps réel.</p>
+        </div>
+
+        <div class="step-card" role="listitem" data-step="3">
+          <div class="step-num" aria-hidden="true">03</div>
+          <div class="step-screen">
+            <div class="screen-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="screen-body">
+              <div class="screen-icon">📱</div>
+              <p class="screen-label">Planning éditorial social</p>
+              <div class="social-preview" aria-hidden="true">
+                <div class="social-row">
+                  <span class="platform fb">FB</span>
+                  <span>Post + caption Lundi</span>
+                </div>
+                <div class="social-row">
+                  <span class="platform ig">IG</span>
+                  <span>Reel + hashtags Mercredi</span>
+                </div>
+                <div class="social-row">
+                  <span class="platform tt">TK</span>
+                  <span>Vidéo courte Vendredi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3>Contenu social</h3>
+          <p>Photos, captions Facebook & Instagram, vidéos courtes TikTok — prêts à publier.</p>
+        </div>
+
+        <div class="step-card" role="listitem" data-step="4">
+          <div class="step-num" aria-hidden="true">04</div>
+          <div class="step-screen">
+            <div class="screen-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="screen-body">
+              <div class="screen-icon">🚀</div>
+              <p class="screen-label">Résultats & ROI</p>
+              <div class="roi-preview" aria-hidden="true">
+                <div class="roi-bar" style="--w:85%"><span>Engagement</span><div class="roi-fill"></div></div>
+                <div class="roi-bar" style="--w:70%"><span>Portée</span><div class="roi-fill"></div></div>
+                <div class="roi-bar" style="--w:95%"><span>ROI</span><div class="roi-fill"></div></div>
+              </div>
+            </div>
+          </div>
+          <h3>Mesure & croissance</h3>
+          <p>Suivez vos KPIs en direct et observez votre ROI grimper jusqu'à +350%.</p>
+        </div>
+      </div>
+
+      <!-- Demo video section -->
+      <div class="demo-video-wrap" id="demoVideo">
+        <div class="video-placeholder" role="button" tabindex="0" id="videoPlayBtn" aria-label="Lancer la vidéo de démo">
+          <div class="video-overlay">
+            <div class="play-btn" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+            <p>Voir la démo complète<br/><span>Découvrez NiceAgents en action — de la connexion à la livraison</span></p>
+          </div>
+        </div>
+        <!-- Inline video modal -->
+        <div class="video-modal" id="videoModal" hidden role="dialog" aria-modal="true" aria-label="Vidéo de démo">
+          <div class="video-modal-inner">
+            <button class="video-close" id="videoClose" aria-label="Fermer la vidéo">✕</button>
+            <div class="video-embed">
+              <div class="video-coming-soon">
+                <div class="vc-icon">🎬</div>
+                <p>Vidéo de démo bientôt disponible</p>
+                <span>Nous préparons votre expérience visuelle complète.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════ SERVICES ════════════════════════════════ -->
+  <section class="services-section section" id="services" aria-labelledby="servicesTitle">
+    <div class="container">
+      <p class="section-tag">Ce que nous livrons</p>
+      <h2 id="servicesTitle">Services 360°</h2>
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">🎯</div>
+          <h3>Stratégie marketing</h3>
+          <p>Positionnement, personas, messages clés — une stratégie sur mesure alignée sur vos objectifs de croissance.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">🎨</div>
+          <h3>Identité visuelle & Brandbook</h3>
+          <p>Logo, charte graphique, brandbook complet — une identité cohérente qui inspire confiance et mémorabilité.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">📅</div>
+          <h3>Planning éditorial</h3>
+          <p>Calendrier éditorial mensuel avec photos, captions Facebook & Instagram et vidéos courtes TikTok.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">📊</div>
+          <h3>Analytics & ROI</h3>
+          <p>Tableaux de bord en temps réel, suivi des KPIs et optimisation continue pour maximiser votre retour sur investissement.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">🤖</div>
+          <h3>IA augmentée</h3>
+          <p>Nos agents IA analysent vos données, génèrent des insights et accélèrent la production de contenu x10.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">🎬</div>
+          <h3>Vidéo & Social</h3>
+          <p>Vidéos courtes percutantes pour TikTok, Reels Instagram et Facebook — format natif, viralité maximale.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════ AUDIT FORM ══════════════════════════════ -->
+  <section class="audit-section section" id="audit" aria-labelledby="auditTitle">
+    <div class="container">
+      <div class="audit-card">
+        <div class="audit-header">
+          <span class="audit-badge">
+            <span class="dot" aria-hidden="true"></span>
+            Disponible pour votre audit gratuit
+          </span>
+          <h2 id="auditTitle">Obtenez votre audit marketing gratuit</h2>
+          <p>En 15 minutes, nous analysons votre présence en ligne et vous proposons un plan d'action concret. Zéro engagement, 100% de valeur.</p>
+        </div>
+
+        <form class="audit-form" id="auditForm" novalidate aria-label="Formulaire d'audit gratuit">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="auditName">Prénom & Nom <span aria-hidden="true">*</span></label>
+              <input type="text" id="auditName" name="name" required autocomplete="name"
+                     placeholder="Marie Dupont" aria-required="true" />
+              <span class="field-error" id="auditNameError" role="alert" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="auditEmail">Email professionnel <span aria-hidden="true">*</span></label>
+              <input type="email" id="auditEmail" name="email" required autocomplete="email"
+                     placeholder="marie@monentreprise.com" aria-required="true" />
+              <span class="field-error" id="auditEmailError" role="alert" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="auditCompany">Entreprise</label>
+              <input type="text" id="auditCompany" name="company" autocomplete="organization"
+                     placeholder="Mon Entreprise SAS" />
+            </div>
+            <div class="form-group">
+              <label for="auditBudget">Budget mensuel estimé</label>
+              <select id="auditBudget" name="budget" aria-label="Budget mensuel estimé">
+                <option value="">Sélectionner…</option>
+                <option value="<1k">Moins de 1 000 €</option>
+                <option value="1k-3k">1 000 – 3 000 €</option>
+                <option value="3k-5k">3 000 – 5 000 €</option>
+                <option value=">5k">Plus de 5 000 €</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="auditMessage">Votre défi marketing</label>
+            <textarea id="auditMessage" name="message" rows="3"
+                      placeholder="Décrivez votre situation et vos objectifs en quelques lignes…"
+                      maxlength="500"></textarea>
+            <span class="char-count" id="charCount" aria-live="polite">0 / 500</span>
+          </div>
+          <div class="form-check">
+            <input type="checkbox" id="auditConsent" name="consent" required aria-required="true" />
+            <label for="auditConsent">
+              J'accepte que NiceAgents traite mes données pour me recontacter.
+              <a href="#" aria-label="Lire la politique de confidentialité">Politique de confidentialité</a>
+            </label>
+            <span class="field-error" id="auditConsentError" role="alert" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="auditSubmit">
+            Demander mon audit gratuit
+          </button>
+          <div class="form-success" id="formSuccess" hidden role="status" aria-live="polite">
+            <span>✓</span> Merci ! Nous vous recontactons sous 24h.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════ FONDATRICE ══════════════════════════════ -->
+  <section class="fondatrice-section section" id="fondatrice" aria-labelledby="fondatriceTitle">
+    <div class="container fondatrice-inner">
+      <div class="fondatrice-card">
+        <div class="fondatrice-photo-wrap">
+          <div class="fondatrice-photo-placeholder" aria-label="Photo de Chiraz Gharbi">CG</div>
+        </div>
+        <div class="fondatrice-info">
+          <p class="fondatrice-role">Fondatrice · NiceAgents</p>
+          <h2 id="fondatriceTitle">Chiraz Gharbi</h2>
+          <p class="fondatrice-title-tag">Directrice Marketing</p>
+          <blockquote class="fondatrice-quote">
+            "À une nouvelle dimension du marketing, augmentée grâce à l'IA.<br/>
+            Votre croissance, notre obsession."
+          </blockquote>
+          <p class="fondatrice-bio">
+            Avec 15 ans d'expertise en marketing stratégique et une vision 360° de la croissance des marques,
+            Chiraz a fondé NiceAgents pour démocratiser le marketing de haut niveau grâce à l'intelligence artificielle.
+          </p>
+          <div class="fondatrice-stats">
+            <div class="f-stat"><span class="f-stat-num">+350%</span><span>ROI moyen</span></div>
+            <div class="f-stat"><span class="f-stat-num">15 ans</span><span>Expertise</span></div>
+            <div class="f-stat"><span class="f-stat-num">360°</span><span>Vision</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo footer-logo" aria-label="NiceAgents accueil">
+          <span class="logo-nice">Nice</span><span class="logo-agents">Agents</span>
+        </a>
+        <p class="footer-tagline">Marketing augmenté par l'IA</p>
+      </div>
+      <div class="footer-links" aria-label="Liens du pied de page">
+        <a href="#demo">Démo</a>
+        <a href="#services">Services</a>
+        <a href="#audit">Audit gratuit</a>
+        <a href="#fondatrice">À propos</a>
+        <a href="#">Mentions légales</a>
+        <a href="#">Confidentialité</a>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-human">
+          🧠 Site pensé par l'humain, généré par l'IA
+        </p>
+        <p class="footer-copy">© 2026 NiceAgents. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════ LOGIN MODAL ═════════════════════════════ -->
+  <div class="modal-overlay" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="loginClose" aria-label="Fermer">✕</button>
+      <div class="modal-header">
+        <div class="modal-logo" aria-hidden="true">
+          <span class="logo-nice">Nice</span><span class="logo-agents">Agents</span>
+        </div>
+        <h2 id="loginModalTitle">Connexion à votre espace</h2>
+      </div>
+      <form class="login-form" id="loginForm" novalidate aria-label="Formulaire de connexion">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" name="email" required autocomplete="username"
+                 placeholder="vous@exemple.com" aria-required="true" />
+          <span class="field-error" id="loginEmailError" role="alert" aria-live="polite"></span>
+        </div>
+        <div class="form-group password-group">
+          <label for="loginPassword">Mot de passe</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" name="password" required autocomplete="current-password"
+                   placeholder="••••••••" aria-required="true" minlength="8" />
+            <button type="button" class="toggle-pwd" id="togglePwd" aria-label="Afficher/masquer le mot de passe">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <span class="field-error" id="loginPasswordError" role="alert" aria-live="polite"></span>
+        </div>
+        <div class="form-options">
+          <label class="remember-me">
+            <input type="checkbox" name="remember" /> Se souvenir de moi
+          </label>
+          <a href="#" class="forgot-link">Mot de passe oublié ?</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Se connecter</button>
+        <div class="login-divider" aria-hidden="true"><span>ou</span></div>
+        <p class="login-signup">Pas encore client ? <a href="#audit">Demandez votre audit gratuit</a></p>
+      </form>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden aria-hidden="true"></div>
+
+  <!-- ══════════════════════════ VOICE FEEDBACK ═════════════════════════════ -->
+  <div class="voice-toast" id="voiceToast" hidden role="status" aria-live="polite">
+    <span class="voice-mic-anim" aria-hidden="true">🎙️</span>
+    <span id="voiceToastText">En écoute…</span>
+  </div>
+
+  <!-- ══════════════════════════ VALIDATION TOOLTIP ════════════════════════ -->
+  <div class="validation-bubble" id="validationBubble" hidden role="tooltip"></div>
+
+  <!-- ══════════════════════════ SCROLL-TO-TOP ═════════════════════════════ -->
+  <button class="scroll-top" id="scrollTop" aria-label="Remonter en haut de page" hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>
