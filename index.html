@@ -448,42 +448,65 @@ footer{background:var(--text);padding:72px 5% 36px}
 
     <!-- HÉDI — Media Buyer -->
     <div class="team-card">
-      <div class="team-card-photo" style="background:linear-gradient(135deg,#e8f0f8,#c8d8e8)">
+      <div class="team-card-photo" style="background:linear-gradient(160deg,#1a2a4a 0%,#243860 100%)">
         <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="bgH2" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#e8e4dc"/><stop offset="100%" stop-color="#d8d0c4"/></radialGradient>
-    <radialGradient id="skH2" cx="50%" cy="38%" r="58%"><stop offset="0%" stop-color="#c8a080"/><stop offset="100%" stop-color="#a87858"/></radialGradient>
-    <clipPath id="cH2"><rect width="200" height="220"/></clipPath>
+    <radialGradient id="bgH3" cx="40%" cy="20%" r="80%"><stop offset="0%" stop-color="#2a3e6a"/><stop offset="100%" stop-color="#0e1a30"/></radialGradient>
+    <radialGradient id="skH3" cx="45%" cy="35%" r="65%"><stop offset="0%" stop-color="#d4a878"/><stop offset="60%" stop-color="#b88a5a"/><stop offset="100%" stop-color="#9a7040"/></radialGradient>
+    <radialGradient id="cheekH" cx="50%" cy="60%" r="50%"><stop offset="0%" stop-color="#c8906a" stop-opacity=".35"/><stop offset="100%" stop-color="#c8906a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="suitH" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1e3060"/><stop offset="100%" stop-color="#0e1a3a"/></linearGradient>
+    <linearGradient id="shirtH" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#f5f5f8"/><stop offset="100%" stop-color="#e0e0e8"/></linearGradient>
+    <filter id="softH"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <clipPath id="cH3"><rect width="200" height="220"/></clipPath>
   </defs>
-  <rect width="200" height="220" fill="url(#bgH2)"/>
-  <!-- costume marine -->
-  <ellipse cx="100" cy="270" rx="95" ry="65" fill="#1a2a4a" clip-path="url(#cH2)"/>
-  <path d="M52 175 Q68 158 100 153 L97 260 L5 260Z" fill="#142040" clip-path="url(#cH2)"/>
-  <path d="M148 175 Q132 158 100 153 L103 260 L195 260Z" fill="#142040" clip-path="url(#cH2)"/>
-  <!-- chemise blanche + cravate or -->
-  <path d="M82 175 Q91 163 100 161 Q109 163 118 175 L115 182 L100 177 L85 182Z" fill="#f8f8f8" clip-path="url(#cH2)"/>
-  <path d="M97 161 L100 155 L103 161 L101 215 L99 215Z" fill="#B8935A" clip-path="url(#cH2)"/>
-  <rect x="85" y="148" width="30" height="24" rx="8" fill="url(#skH2)" clip-path="url(#cH2)"/>
-  <ellipse cx="100" cy="98" rx="36" ry="42" fill="url(#skH2)"/>
-  <!-- cheveux courts brun -->
-  <ellipse cx="100" cy="65" rx="37" ry="18" fill="#2a1808"/>
-  <path d="M63 69 Q60 82 61 96" stroke="#2a1808" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <path d="M137 69 Q140 82 139 96" stroke="#2a1808" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <!-- visage -->
-  <path d="M78 83 Q87 79 93 81" stroke="#1a0808" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  <path d="M107 81 Q113 79 122 83" stroke="#1a0808" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  <ellipse cx="84" cy="96" rx="9.5" ry="7" fill="white"/>
-  <ellipse cx="116" cy="96" rx="9.5" ry="7" fill="white"/>
-  <circle cx="84" cy="96" r="5.5" fill="#1e0e04"/>
-  <circle cx="116" cy="96" r="5.5" fill="#1e0e04"/>
-  <circle cx="85.5" cy="93.5" r="1.8" fill="white" opacity=".9"/>
-  <circle cx="117.5" cy="93.5" r="1.8" fill="white" opacity=".9"/>
-  <path d="M75 92 Q84 88 93 92" stroke="#0e0606" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <path d="M107 92 Q116 88 125 92" stroke="#0e0606" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <path d="M97 107 Q100 113 103 107" stroke="#906040" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-  <path d="M84 122 Q90 118 100 119 Q110 118 116 122 Q110 129 100 129 Q90 129 84 122Z" fill="#b07860"/>
-  <!-- barbe légère -->
-  <ellipse cx="100" cy="130" rx="30" ry="11" fill="rgba(40,20,8,.1)"/>
+  <!-- fond dégradé bleu nuit avec cercles déco -->
+  <rect width="200" height="220" fill="url(#bgH3)"/>
+  <circle cx="170" cy="30" r="55" fill="white" fill-opacity=".04"/>
+  <circle cx="30" cy="190" r="40" fill="white" fill-opacity=".04"/>
+  <!-- épaules + costume -->
+  <path d="M-10 280 Q30 200 68 178 Q84 166 100 162 Q116 166 132 178 Q170 200 210 280Z" fill="url(#suitH)" clip-path="url(#cH3)"/>
+  <!-- col costume gauche/droite -->
+  <path d="M68 178 Q84 166 100 162 L93 220 L30 220Z" fill="#162850" clip-path="url(#cH3)"/>
+  <path d="M132 178 Q116 166 100 162 L107 220 L170 220Z" fill="#162850" clip-path="url(#cH3)"/>
+  <!-- chemise blanche + cravate dorée -->
+  <path d="M86 176 Q93 164 100 161 Q107 164 114 176 L111 185 L100 180 L89 185Z" fill="url(#shirtH)" clip-path="url(#cH3)"/>
+  <path d="M98 163 L100 158 L102 163 L100.5 220 L99.5 220Z" fill="#B8935A" clip-path="url(#cH3)"/>
+  <path d="M99 173 L100 178 L101 173" fill="#9a7a3a" clip-path="url(#cH3)"/>
+  <!-- cou -->
+  <rect x="88" y="148" width="24" height="20" rx="6" fill="url(#skH3)" clip-path="url(#cH3)"/>
+  <!-- tête — forme naturelle -->
+  <path d="M64 105 Q62 78 68 65 Q76 46 100 44 Q124 46 132 65 Q138 78 136 105 Q136 132 128 142 Q116 154 100 156 Q84 154 72 142 Q64 132 64 105Z" fill="url(#skH3)"/>
+  <!-- ombre mâchoire -->
+  <path d="M72 130 Q80 148 100 152 Q120 148 128 130" fill="rgba(0,0,0,.12)" filter="url(#softH)" clip-path="url(#cH3)"/>
+  <!-- cheveux brun foncé structurés coupe classique -->
+  <path d="M64 86 Q62 62 76 52 Q88 42 100 41 Q112 42 124 52 Q138 62 136 86 Q130 60 100 58 Q70 60 64 86Z" fill="#1e0f06"/>
+  <path d="M64 86 Q60 94 62 110" stroke="#1e0f06" stroke-width="9" fill="none" stroke-linecap="round" clip-path="url(#cH3)"/>
+  <path d="M136 86 Q140 94 138 110" stroke="#1e0f06" stroke-width="9" fill="none" stroke-linecap="round" clip-path="url(#cH3)"/>
+  <!-- sourcils marqués -->
+  <path d="M76 84 Q85 80 94 82" stroke="#1a0c04" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M106 82 Q115 80 124 84" stroke="#1a0c04" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- yeux avec détail -->
+  <path d="M74 98 Q84 91 94 98 Q84 105 74 98Z" fill="white" clip-path="url(#cH3)"/>
+  <path d="M106 98 Q116 91 126 98 Q116 105 106 98Z" fill="white" clip-path="url(#cH3)"/>
+  <circle cx="84" cy="97" r="5.5" fill="#1a0c04"/>
+  <circle cx="116" cy="97" r="5.5" fill="#1a0c04"/>
+  <circle cx="82" cy="95" r="2" fill="white" opacity=".85"/>
+  <circle cx="114" cy="95" r="2" fill="white" opacity=".85"/>
+  <!-- paupières supérieures -->
+  <path d="M74 98 Q84 91 94 98" stroke="#1a0c04" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M106 98 Q116 91 126 98" stroke="#1a0c04" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <!-- nez -->
+  <path d="M98 105 Q96 114 92 118 Q96 120 100 120 Q104 120 108 118 Q104 114 102 105Z" fill="rgba(0,0,0,.12)" clip-path="url(#cH3)"/>
+  <!-- joues légères -->
+  <ellipse cx="78" cy="118" rx="12" ry="8" fill="url(#cheekH)"/>
+  <ellipse cx="122" cy="118" rx="12" ry="8" fill="url(#cheekH)"/>
+  <!-- bouche sourire discret -->
+  <path d="M88 128 Q100 136 112 128" stroke="#8a5030" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M88 128 Q90 130 92 128" fill="none"/>
+  <!-- barbe courte élégante -->
+  <path d="M76 126 Q80 138 100 142 Q120 138 124 126 Q116 134 100 136 Q84 134 76 126Z" fill="rgba(20,10,5,.18)" clip-path="url(#cH3)"/>
+  <!-- badge doré discret sur costume -->
+  <circle cx="76" cy="190" r="5" fill="#B8935A" opacity=".6" clip-path="url(#cH3)"/>
         </svg>
         <div class="team-card-overlay"></div>
       </div>
@@ -497,38 +520,66 @@ footer{background:var(--text);padding:72px 5% 36px}
 
     <!-- SAMI — SEO -->
     <div class="team-card">
-      <div class="team-card-photo" style="background:linear-gradient(135deg,#e8ede0,#d8e8c8)">
+      <div class="team-card-photo" style="background:linear-gradient(160deg,#1a3a1a 0%,#2a5a2a 100%)">
         <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="bgS2" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#e8e4dc"/><stop offset="100%" stop-color="#d8d4cc"/></radialGradient>
-    <radialGradient id="skS2" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#c09070"/><stop offset="100%" stop-color="#a07050"/></radialGradient>
-    <clipPath id="cS2"><rect width="200" height="220"/></clipPath>
+    <radialGradient id="bgS3" cx="60%" cy="25%" r="80%"><stop offset="0%" stop-color="#2a4a2a"/><stop offset="100%" stop-color="#0e2010"/></radialGradient>
+    <radialGradient id="skS3" cx="45%" cy="35%" r="65%"><stop offset="0%" stop-color="#e8b888"/><stop offset="60%" stop-color="#c89860"/><stop offset="100%" stop-color="#a87840"/></radialGradient>
+    <radialGradient id="cheekS" cx="50%" cy="60%" r="50%"><stop offset="0%" stop-color="#d09060" stop-opacity=".4"/><stop offset="100%" stop-color="#d09060" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hoodieS" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2a5030"/><stop offset="100%" stop-color="#1a3820"/></linearGradient>
+    <filter id="softS"><feGaussianBlur stdDeviation="1.4"/></filter>
+    <clipPath id="cS3"><rect width="200" height="220"/></clipPath>
   </defs>
-  <rect width="200" height="220" fill="url(#bgS2)"/>
-  <!-- costard gris -->
-  <ellipse cx="100" cy="270" rx="94" ry="62" fill="#484848" clip-path="url(#cS2)"/>
-  <path d="M55 172 Q70 157 100 152 L97 255 L8 255Z" fill="#383838" clip-path="url(#cS2)"/>
-  <path d="M145 172 Q130 157 100 152 L103 255 L192 255Z" fill="#383838" clip-path="url(#cS2)"/>
-  <path d="M80 174 Q90 163 100 161 Q110 163 120 174 L117 181 L100 176 L83 181Z" fill="white" clip-path="url(#cS2)"/>
-  <path d="M97 161 L100 154 L103 161 L101 218 L99 218Z" fill="#8b1a2a" clip-path="url(#cS2)"/>
-  <rect x="86" y="148" width="28" height="22" rx="7" fill="url(#skS2)" clip-path="url(#cS2)"/>
-  <ellipse cx="100" cy="96" rx="37" ry="43" fill="url(#skS2)"/>
-  <!-- cheveux noirs courts structurés -->
-  <ellipse cx="100" cy="63" rx="37" ry="18" fill="#0e0e0e"/>
-  <path d="M63 68 Q60 82 62 98" stroke="#0e0e0e" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <path d="M137 68 Q140 82 138 98" stroke="#0e0e0e" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <path d="M76 81 Q86 77 92 79" stroke="#0a0808" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-  <path d="M108 79 Q114 77 124 81" stroke="#0a0808" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-  <ellipse cx="83" cy="94" rx="10" ry="7.5" fill="white"/>
-  <ellipse cx="117" cy="94" rx="10" ry="7.5" fill="white"/>
-  <circle cx="83" cy="94" r="6" fill="#0e0808"/>
-  <circle cx="117" cy="94" r="6" fill="#0e0808"/>
-  <circle cx="85" cy="91" r="2.2" fill="white" opacity=".9"/>
-  <circle cx="119" cy="91" r="2.2" fill="white" opacity=".9"/>
-  <path d="M73 90 Q83 85 93 90" stroke="#060404" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  <path d="M107 90 Q117 85 127 90" stroke="#060404" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  <path d="M97 105 Q100 111 103 105" stroke="#886040" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-  <path d="M83 121 Q90 117 100 118 Q110 117 117 121 Q111 128 100 128 Q89 128 83 121Z" fill="#a07060"/>
+  <!-- fond forêt profonde avec déco -->
+  <rect width="200" height="220" fill="url(#bgS3)"/>
+  <circle cx="160" cy="50" r="70" fill="white" fill-opacity=".03"/>
+  <path d="M0 160 Q50 140 100 155 Q150 140 200 160 L200 220 L0 220Z" fill="rgba(255,255,255,.04)"/>
+  <!-- hoodie vert foncé -->
+  <path d="M-10 280 Q30 205 65 182 Q82 170 100 166 Q118 170 135 182 Q170 205 210 280Z" fill="url(#hoodieS)" clip-path="url(#cS3)"/>
+  <!-- capuche arrière -->
+  <path d="M65 182 Q82 170 100 166 Q118 170 135 182 Q130 175 120 172 Q110 168 100 167 Q90 168 80 172 Q70 175 65 182Z" fill="#223c24" clip-path="url(#cS3)"/>
+  <!-- col en V hoodie -->
+  <path d="M88 180 Q94 168 100 165 Q106 168 112 180 L100 176Z" fill="#1e3820" clip-path="url(#cS3)"/>
+  <!-- t-shirt blanc underneath -->
+  <path d="M90 179 Q95 170 100 167 Q105 170 110 179 L100 176Z" fill="#f0f0ec" clip-path="url(#cS3)"/>
+  <!-- cou -->
+  <rect x="89" y="149" width="22" height="22" rx="6" fill="url(#skS3)" clip-path="url(#cS3)"/>
+  <!-- tête -->
+  <path d="M65 107 Q63 80 70 67 Q79 49 100 46 Q121 49 130 67 Q137 80 135 107 Q135 134 126 144 Q114 156 100 158 Q86 156 74 144 Q65 134 65 107Z" fill="url(#skS3)"/>
+  <!-- ombre sous mâchoire -->
+  <path d="M74 132 Q82 150 100 154 Q118 150 126 132" fill="rgba(0,0,0,.14)" filter="url(#softS)" clip-path="url(#cS3)"/>
+  <!-- cheveux noirs très courts undercut -->
+  <path d="M65 90 Q64 64 78 54 Q90 44 100 43 Q110 44 122 54 Q136 64 135 90 Q128 62 100 60 Q72 62 65 90Z" fill="#0a0a0a"/>
+  <path d="M65 90 Q62 98 64 112" stroke="#0a0a0a" stroke-width="8" fill="none" stroke-linecap="round" clip-path="url(#cS3)"/>
+  <path d="M135 90 Q138 98 136 112" stroke="#0a0a0a" stroke-width="8" fill="none" stroke-linecap="round" clip-path="url(#cS3)"/>
+  <!-- dégradé côtés undercut -->
+  <path d="M65 90 Q63 100 65 112 Q68 90 65 90Z" fill="#1a1a1a" clip-path="url(#cS3)"/>
+  <!-- sourcils épais naturels -->
+  <path d="M76 87 Q86 82 95 84" stroke="#0a0808" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M105 84 Q114 82 124 87" stroke="#0a0808" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <!-- yeux en amande -->
+  <path d="M75 100 Q85 93 95 100 Q85 107 75 100Z" fill="white"/>
+  <path d="M105 100 Q115 93 125 100 Q115 107 105 100Z" fill="white"/>
+  <circle cx="85" cy="99" r="5.8" fill="#0a0808"/>
+  <circle cx="115" cy="99" r="5.8" fill="#0a0808"/>
+  <circle cx="83" cy="97" r="2.2" fill="white" opacity=".9"/>
+  <circle cx="113" cy="97" r="2.2" fill="white" opacity=".9"/>
+  <path d="M75 100 Q85 93 95 100" stroke="#0a0808" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M105 100 Q115 93 125 100" stroke="#0a0808" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <!-- nez fort bien dessiné -->
+  <path d="M97 108 Q94 120 90 123 Q95 126 100 126 Q105 126 110 123 Q106 120 103 108Z" fill="rgba(0,0,0,.11)"/>
+  <!-- joues -->
+  <ellipse cx="76" cy="118" rx="13" ry="9" fill="url(#cheekS)"/>
+  <ellipse cx="124" cy="118" rx="13" ry="9" fill="url(#cheekS)"/>
+  <!-- sourire chaleureux -->
+  <path d="M87 130 Q100 140 113 130 Q107 136 100 137 Q93 136 87 130Z" fill="#904030" clip-path="url(#cS3)"/>
+  <path d="M87 130 Q100 138 113 130" stroke="#7a3020" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <!-- fossette légère -->
+  <circle cx="87" cy="131" r="1.5" fill="rgba(0,0,0,.12)"/>
+  <circle cx="113" cy="131" r="1.5" fill="rgba(0,0,0,.12)"/>
+  <!-- boucle d'oreille petite -->
+  <circle cx="65" cy="113" r="3" fill="#B8935A" clip-path="url(#cS3)"/>
+  <circle cx="65" cy="113" r="1.5" fill="#e0b870" clip-path="url(#cS3)"/>
         </svg>
         <div class="team-card-overlay"></div>
       </div>
@@ -542,39 +593,67 @@ footer{background:var(--text);padding:72px 5% 36px}
 
     <!-- NAËL — Data -->
     <div class="team-card">
-      <div class="team-card-photo" style="background:linear-gradient(135deg,#f0e8d8,#e8d8c0)">
+      <div class="team-card-photo" style="background:linear-gradient(160deg,#2a1a3a 0%,#3a1a5a 100%)">
         <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="bgN2" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#f0ece4"/><stop offset="100%" stop-color="#e0d8cc"/></radialGradient>
-    <radialGradient id="skN2" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#d8b888"/><stop offset="100%" stop-color="#c09868"/></radialGradient>
-    <clipPath id="cN2"><rect width="200" height="220"/></clipPath>
+    <radialGradient id="bgN3" cx="40%" cy="20%" r="80%"><stop offset="0%" stop-color="#3a2060"/><stop offset="100%" stop-color="#18083a"/></radialGradient>
+    <radialGradient id="skN3" cx="48%" cy="38%" r="62%"><stop offset="0%" stop-color="#e8c898"/><stop offset="55%" stop-color="#c8a070"/><stop offset="100%" stop-color="#a88050"/></radialGradient>
+    <radialGradient id="cheekN" cx="50%" cy="55%" r="50%"><stop offset="0%" stop-color="#d0a060" stop-opacity=".3"/><stop offset="100%" stop-color="#d0a060" stop-opacity="0"/></radialGradient>
+    <linearGradient id="techN" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3a1a5a"/><stop offset="50%" stop-color="#2a0e48"/><stop offset="100%" stop-color="#1a0830"/></linearGradient>
+    <filter id="softN"><feGaussianBlur stdDeviation="1.3"/></filter>
+    <clipPath id="cN3"><rect width="200" height="220"/></clipPath>
   </defs>
-  <rect width="200" height="220" fill="url(#bgN2)"/>
-  <!-- polo crème -->
-  <ellipse cx="100" cy="268" rx="92" ry="60" fill="#f0f0ec" clip-path="url(#cN2)"/>
-  <path d="M57 172 Q71 158 100 153 L97 255 L10 255Z" fill="#e8e8e4" clip-path="url(#cN2)"/>
-  <path d="M143 172 Q129 158 100 153 L103 255 L190 255Z" fill="#e8e8e4" clip-path="url(#cN2)"/>
-  <path d="M85 170 Q92 161 100 159 Q108 161 115 170 L112 177 L100 172 L88 177Z" fill="#f0f0f0" clip-path="url(#cN2)"/>
-  <rect x="86" y="150" width="28" height="22" rx="7" fill="url(#skN2)" clip-path="url(#cN2)"/>
-  <ellipse cx="100" cy="96" rx="37" ry="43" fill="url(#skN2)"/>
-  <!-- cheveux brun clair ondulés -->
-  <ellipse cx="100" cy="64" rx="38" ry="22" fill="#7a4a20"/>
-  <path d="M62 70 Q52 100 54 144 Q55 164 60 180" stroke="#7a4a20" stroke-width="22" fill="none" stroke-linecap="round" clip-path="url(#cN2)"/>
-  <path d="M138 70 Q148 100 146 144 Q145 164 140 180" stroke="#7a4a20" stroke-width="22" fill="none" stroke-linecap="round" clip-path="url(#cN2)"/>
-  <path d="M75 81 Q84 77 90 79" stroke="#3a2010" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  <path d="M110 79 Q116 77 125 81" stroke="#3a2010" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  <ellipse cx="83" cy="95" rx="10" ry="7.5" fill="white"/>
-  <ellipse cx="117" cy="95" rx="10" ry="7.5" fill="white"/>
-  <circle cx="83" cy="95" r="5.5" fill="#2a4828"/>
-  <circle cx="117" cy="95" r="5.5" fill="#2a4828"/>
-  <circle cx="85" cy="92" r="2" fill="white" opacity=".9"/>
-  <circle cx="119" cy="92" r="2" fill="white" opacity=".9"/>
-  <path d="M73 91 Q83 87 93 91" stroke="#102008" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  <path d="M107 91 Q117 87 127 91" stroke="#102008" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  <path d="M97 105 Q100 112 103 105" stroke="#986840" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-  <path d="M83 122 Q90 118 100 119 Q110 118 117 122 Q111 128 100 128 Q90 128 83 122Z" fill="#c09070"/>
-  <!-- légère barbe 3 jours -->
-  <ellipse cx="100" cy="130" rx="30" ry="11" fill="rgba(80,40,15,.1)"/>
+  <!-- fond violet tech avec lignes déco -->
+  <rect width="200" height="220" fill="url(#bgN3)"/>
+  <circle cx="40" cy="40" r="60" fill="white" fill-opacity=".04"/>
+  <circle cx="180" cy="200" r="70" fill="#B8935A" fill-opacity=".06"/>
+  <!-- lignes circuit board déco -->
+  <path d="M20 50 H60 V80 H140 V60 H180" stroke="rgba(184,147,90,.15)" stroke-width="1.5" fill="none"/>
+  <path d="M0 140 H40 V170 H80" stroke="rgba(184,147,90,.12)" stroke-width="1.5" fill="none"/>
+  <circle cx="60" cy="80" r="3" fill="#B8935A" fill-opacity=".25"/>
+  <circle cx="140" cy="60" r="3" fill="#B8935A" fill-opacity=".25"/>
+  <!-- veste tech / bomber -->
+  <path d="M-10 280 Q28 208 66 184 Q83 172 100 168 Q117 172 134 184 Q172 208 210 280Z" fill="url(#techN)" clip-path="url(#cN3)"/>
+  <!-- détails veste — coutures -->
+  <path d="M66 184 Q83 172 100 168 L97 220 L30 220Z" fill="#2a0e48" clip-path="url(#cN3)"/>
+  <path d="M134 184 Q117 172 100 168 L103 220 L170 220Z" fill="#2a0e48" clip-path="url(#cN3)"/>
+  <!-- col roulé -->
+  <path d="M84 180 Q92 166 100 163 Q108 166 116 180 Q108 175 100 173 Q92 175 84 180Z" fill="#3a1260" clip-path="url(#cN3)"/>
+  <!-- cou -->
+  <rect x="89" y="150" width="22" height="20" rx="6" fill="url(#skN3)" clip-path="url(#cN3)"/>
+  <!-- tête — légèrement plus longue, intellectuel -->
+  <path d="M62 108 Q60 80 68 66 Q78 48 100 45 Q122 48 132 66 Q140 80 138 108 Q137 136 128 146 Q115 158 100 160 Q85 158 72 146 Q63 136 62 108Z" fill="url(#skN3)"/>
+  <!-- ombre mâchoire -->
+  <path d="M72 134 Q80 152 100 156 Q120 152 128 134" fill="rgba(0,0,0,.13)" filter="url(#softN)" clip-path="url(#cN3)"/>
+  <!-- cheveux châtain clair légèrement ondulés mi-longs -->
+  <path d="M62 92 Q60 64 76 54 Q90 44 100 43 Q110 44 124 54 Q140 64 138 92 Q134 62 100 60 Q66 62 62 92Z" fill="#7a5020"/>
+  <path d="M62 92 Q56 108 54 140 Q54 160 58 176" stroke="#7a5020" stroke-width="18" fill="none" stroke-linecap="round" clip-path="url(#cN3)"/>
+  <path d="M138 92 Q144 108 146 140 Q146 160 142 176" stroke="#7a5020" stroke-width="18" fill="none" stroke-linecap="round" clip-path="url(#cN3)"/>
+  <!-- mèche qui tombe sur le front -->
+  <path d="M80 60 Q76 72 74 84" stroke="#7a5020" stroke-width="12" fill="none" stroke-linecap="round" clip-path="url(#cN3)"/>
+  <!-- lunettes fines -->
+  <rect x="71" y="92" width="24" height="16" rx="8" stroke="#B8935A" stroke-width="2" fill="rgba(255,255,255,.08)"/>
+  <rect x="105" y="92" width="24" height="16" rx="8" stroke="#B8935A" stroke-width="2" fill="rgba(255,255,255,.08)"/>
+  <line x1="95" y1="100" x2="105" y2="100" stroke="#B8935A" stroke-width="1.8"/>
+  <line x1="71" y1="100" x2="63" y2="100" stroke="#B8935A" stroke-width="1.8"/>
+  <line x1="129" y1="100" x2="137" y2="100" stroke="#B8935A" stroke-width="1.8"/>
+  <!-- sourcils fins intellectuels -->
+  <path d="M74 88 Q83 85 93 87" stroke="#5a3a10" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M107 87 Q117 85 126 88" stroke="#5a3a10" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <!-- yeux derrière les lunettes -->
+  <circle cx="83" cy="100" r="5" fill="#1a3020"/>
+  <circle cx="117" cy="100" r="5" fill="#1a3020"/>
+  <circle cx="81.5" cy="98" r="1.8" fill="white" opacity=".85"/>
+  <circle cx="115.5" cy="98" r="1.8" fill="white" opacity=".85"/>
+  <!-- nez fin -->
+  <path d="M97 110 Q95 120 92 123 Q96 126 100 126 Q104 126 108 123 Q105 120 103 110Z" fill="rgba(0,0,0,.1)"/>
+  <!-- joues -->
+  <ellipse cx="76" cy="120" rx="12" ry="8" fill="url(#cheekN)"/>
+  <ellipse cx="124" cy="120" rx="12" ry="8" fill="url(#cheekN)"/>
+  <!-- sourire réfléchi discret -->
+  <path d="M89 131 Q100 139 111 131" stroke="#885030" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- légère barbe de 3 jours -->
+  <path d="M76 128 Q82 144 100 148 Q118 144 124 128 Q118 138 100 140 Q82 138 76 128Z" fill="rgba(100,60,20,.15)" clip-path="url(#cN3)"/>
         </svg>
         <div class="team-card-overlay"></div>
       </div>
