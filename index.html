@@ -271,6 +271,107 @@ footer{background:var(--text);padding:72px 5% 36px}
 .rv3{opacity:0;transform:translateY(28px);transition:opacity .7s ease .3s,transform .7s cubic-bezier(.16,1,.3,1) .3s}
 .rv3.vis{opacity:1;transform:translateY(0)}
 
+
+/* VOICE SECTION */
+.voice-sec{background:linear-gradient(135deg,var(--bg2),var(--bg));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.voice-in{max-width:1400px;margin:0 auto;padding:80px 5%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.voice-terminal{background:var(--text);border-radius:16px;padding:28px 32px;box-shadow:0 20px 60px rgba(26,18,8,.25);position:relative;overflow:hidden}
+.voice-terminal::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+.voice-header{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.vdot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.vdot.r{background:#ff5f57}.vdot.y{background:#febc2e}.vdot.g{background:#28c840}
+.voice-title-bar{color:rgba(255,255,255,.3);font-family:"Syne",sans-serif;font-size:.72rem;letter-spacing:.1em;margin-left:8px}
+.vcmd{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.vcmd:last-child{border-bottom:none}
+.vcmd-icon{font-size:1rem;width:28px;flex-shrink:0}
+.vcmd-key{font-family:"Syne",sans-serif;font-size:.78rem;font-weight:700;color:var(--gold-light);background:rgba(184,147,90,.15);padding:3px 10px;border-radius:4px;white-space:nowrap}
+.vcmd-arrow{color:rgba(255,255,255,.2);font-size:.9rem;flex-shrink:0}
+.vcmd-action{font-size:.8rem;color:rgba(255,255,255,.55);font-weight:300}
+.voice-mic{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));box-shadow:0 8px 24px rgba(184,147,90,.35);margin-bottom:20px;position:relative}
+.voice-mic::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(184,147,90,.3);animation:micPulse 2s ease infinite}
+@keyframes micPulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.2);opacity:.2}}
+.voice-feature-list{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.vf{display:flex;align-items:flex-start;gap:12px}
+.vf-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:5px}
+.vf-text{font-size:.88rem;color:var(--text2);line-height:1.6;font-weight:300}
+.vf-text strong{color:var(--text);font-weight:600}
+
+/* PACKS */
+.packs-bg{background:var(--bg)}
+.packs-in{max-width:1400px;margin:0 auto;padding:100px 5%}
+.packs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.pack{background:white;border:1px solid var(--border);border-radius:20px;padding:40px 36px;position:relative;transition:all .4s cubic-bezier(.16,1,.3,1);overflow:hidden}
+.pack:hover{transform:translateY(-8px);box-shadow:0 32px 80px rgba(184,147,90,.18);border-color:rgba(184,147,90,.4)}
+.pack-featured{border:2px solid var(--gold);box-shadow:0 12px 40px rgba(184,147,90,.2)}
+.pack-featured::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+.pack-badge{display:inline-block;padding:4px 14px;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:white;font-family:"Syne",sans-serif;font-size:.62rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;border-radius:100px;margin-bottom:20px}
+.pack-name{font-family:"Playfair Display",serif;font-size:1.6rem;font-weight:900;color:var(--text);margin-bottom:6px}
+.pack-tagline{font-size:.85rem;color:var(--text3);margin-bottom:28px;line-height:1.5;font-weight:300}
+.pack-price{margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+.pack-price-label{font-family:"Syne",sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.pack-price-val{font-family:"Playfair Display",serif;font-size:2.8rem;font-weight:900;color:var(--gold);line-height:1}
+.pack-price-note{font-size:.78rem;color:var(--text3);margin-top:5px;font-weight:300}
+.pack-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+.pf{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;color:var(--text2);line-height:1.45;font-weight:300}
+.pf-check{width:18px;height:18px;flex-shrink:0;margin-top:1px}
+.pf-check.gold circle{fill:var(--gold-pale)}.pf-check.gold path{stroke:var(--gold)}
+.pack-cta{display:block;text-align:center;padding:14px 28px;border-radius:8px;font-family:"Syne",sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:.3s;cursor:pointer}
+.pack-cta-p{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:white;box-shadow:0 6px 20px rgba(184,147,90,.3)}
+.pack-cta-p:hover{box-shadow:0 12px 32px rgba(184,147,90,.45);transform:translateY(-1px)}
+.pack-cta-s{background:var(--bg2);color:var(--text);border:1px solid var(--border)}
+.pack-cta-s:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-xpale)}
+.pack-guarantee{text-align:center;margin-top:40px;padding:20px;background:var(--bg2);border-radius:12px;border:1px solid var(--border)}
+.pack-guarantee p{font-size:.86rem;color:var(--text3);line-height:1.6}
+.pack-guarantee strong{color:var(--text)}
+
+/* TEAM improved */
+.team-grid{grid-template-columns:repeat(3,1fr)!important}
+.team-avatar{height:200px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.av-circle{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;box-shadow:0 8px 28px rgba(0,0,0,.2)}
+.av-initial{font-family:"Playfair Display",serif;font-size:2.4rem;font-weight:900;color:white;line-height:1}
+.av-silhouette{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:120px;opacity:.08;z-index:1}
+.av-deco{position:absolute;border-radius:50%;opacity:.06}
+.team-card-linkedin{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-family:"Syne",sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);text-decoration:none;transition:.2s}
+.team-card-linkedin:hover{color:var(--gold)}
+.team-exp{font-size:.78rem;color:var(--gold);font-weight:600;font-family:"Syne",sans-serif;margin-top:4px}
+
+/* HERO right - dashboard */
+.hero-dashboard{background:white;border-radius:24px;padding:28px;box-shadow:0 20px 80px rgba(184,147,90,.15),0 4px 20px rgba(0,0,0,.06);border:1px solid var(--border);position:relative;overflow:hidden}
+.hero-dashboard::before{content:"";position:absolute;top:0;right:0;width:180px;height:180px;background:radial-gradient(circle at top right,var(--gold-pale),transparent 70%);pointer-events:none}
+.db-label{font-family:"Syne",sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.db-live-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse-live 2s ease infinite;flex-shrink:0}
+.db-kpis{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:18px}
+.db-kpi{background:white;padding:14px 16px}
+.db-kpi-n{font-family:"Playfair Display",serif;font-size:1.6rem;font-weight:900;color:var(--gold);line-height:1}
+.db-kpi-l{font-size:.68rem;color:var(--text3);margin-top:3px}
+.db-kpi-delta{font-family:"Syne",sans-serif;font-size:.65rem;font-weight:700;color:var(--green)}
+.db-chart{margin:16px 0 20px}
+.db-chart-label{font-size:.72rem;color:var(--text3);margin-bottom:8px;font-weight:300}
+.db-bars{display:flex;align-items:flex-end;gap:4px;height:60px}
+.db-bar{flex:1;border-radius:4px 4px 0 0;transition:.6s;background:linear-gradient(to top,var(--gold),var(--gold-light));opacity:.7}
+.db-bar.active{opacity:1}
+.db-services{display:flex;flex-direction:column;gap:8px}
+.db-srv{display:flex;align-items:center;gap:10px}
+.db-srv-label{font-size:.78rem;color:var(--text2);flex:1;font-weight:300}
+.db-srv-bar{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width 1s ease}
+.db-srv-val{font-family:"Syne",sans-serif;font-size:.68rem;font-weight:700;color:var(--gold);width:34px;text-align:right}
+
+@media(max-width:900px){
+  .packs-grid{grid-template-columns:1fr!important}
+  .voice-in{grid-template-columns:1fr!important;gap:40px}
+}
+
+
+/* FAB BUTTONS */
+.fab-group{position:fixed;bottom:32px;right:32px;display:flex;flex-direction:column;gap:12px;z-index:999}
+.fab{width:52px;height:52px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all .3s;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.fab-voice{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:white}
+.fab-voice:hover{transform:scale(1.1);box-shadow:0 10px 28px rgba(184,147,90,.45)}
+.fab-voice.listening{animation:voicePulse 1s ease infinite;background:linear-gradient(135deg,#e53e3e,#f87171)}
+@keyframes voicePulse{0%,100%{box-shadow:0 6px 20px rgba(229,62,62,.4)}50%{box-shadow:0 6px 20px rgba(229,62,62,.1),0 0 0 12px rgba(229,62,62,.15)}}
+.fab-top{background:white;color:var(--text);border:1.5px solid var(--border);opacity:0;pointer-events:none;transition:all .3s}
+.fab-top:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.vc-toast{position:fixed;bottom:96px;right:32px;background:var(--text);color:white;font-family:"Syne",sans-serif;font-size:.78rem;padding:10px 18px;border-radius:8px;z-index:998;transition:.3s;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 @media(max-width:1024px){
   .hero-content{grid-template-columns:1fr;gap:48px}
   .hero-right{display:none}
@@ -320,10 +421,10 @@ footer{background:var(--text);padding:72px 5% 36px}
   <a href="#" class="logo">Nice<span>Agents</span></a>
   <ul class="nav-links">
     <li><a href="#services">Services</a></li>
-    <li><a href="#equipe">L'équipe</a></li>
-    <li><a href="#fondatrice">Fondatrice</a></li>
+    <li><a href="#equipe">Équipe</a></li>
+    <li><a href="#packs">Tarifs</a></li>
+    <li><a href="#vocal">IA &amp; Voix</a></li>
     <li><a href="#resultats">Résultats</a></li>
-    <li><a href="#villes">Villes</a></li>
     <li><a href="#contact" class="nav-cta">Audit Gratuit</a></li>
   </ul>
 </nav>
@@ -344,22 +445,30 @@ footer{background:var(--text);padding:72px 5% 36px}
       </div>
     </div>
     <div class="hero-right rv2">
-      <div class="hero-agent-card">
-        <div class="hero-agent-portrait">
-          <img src="data:image/jpeg;base64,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" alt="Chiraz Gharbi — Fondatrice NiceAgents"/>
+      <div class="hero-dashboard">
+        <div class="db-label"><span class="db-live-dot"></span>Dashboard Performance — Temps réel</div>
+        <div class="db-kpis">
+          <div class="db-kpi"><div class="db-kpi-n">+347%</div><div class="db-kpi-l">ROI moyen</div><div class="db-kpi-delta">↑ +23% ce mois</div></div>
+          <div class="db-kpi"><div class="db-kpi-n">2.4M</div><div class="db-kpi-l">Impressions</div><div class="db-kpi-delta">↑ +41%</div></div>
+          <div class="db-kpi"><div class="db-kpi-n">15 ans</div><div class="db-kpi-l">Expertise</div><div class="db-kpi-delta">3 marchés</div></div>
+          <div class="db-kpi"><div class="db-kpi-n">360°</div><div class="db-kpi-l">Vision globale</div><div class="db-kpi-delta">Online + Offline</div></div>
         </div>
-        <div class="hero-agent-name">Chiraz Gharbi</div>
-        <div class="hero-agent-title">Fondatrice &amp; CEO · NiceAgents</div>
-        <div class="hero-agent-msg">
-          <div class="agent-msg-text">«&nbsp;À une nouvelle dimension du marketing, augmentée grâce à l'IA. Votre croissance, notre obsession.&nbsp;»</div>
+        <div class="db-chart">
+          <div class="db-chart-label">Performance campagnes — 7 derniers mois</div>
+          <div class="db-bars" id="dbBars">
+            <div class="db-bar" style="height:38%"></div>
+            <div class="db-bar" style="height:52%"></div>
+            <div class="db-bar" style="height:45%"></div>
+            <div class="db-bar" style="height:68%"></div>
+            <div class="db-bar" style="height:74%"></div>
+            <div class="db-bar" style="height:82%"></div>
+            <div class="db-bar active" style="height:95%"></div>
+          </div>
         </div>
-        <div class="agent-status">
-          <span class="agent-dot-live"></span> Disponible pour votre audit gratuit
-        </div>
-        <div class="hero-stats-row">
-          <div class="hs"><div class="hs-n">+350%</div><div class="hs-l">ROI moyen</div></div>
-          <div class="hs"><div class="hs-n">15 ans</div><div class="hs-l">Expertise</div></div>
-          <div class="hs"><div class="hs-n">360°</div><div class="hs-l">Vision</div></div>
+        <div class="db-services">
+          <div class="db-srv"><div class="db-srv-label">Social Media</div><div class="db-srv-bar" style="width:88%"></div><div class="db-srv-val">88%</div></div>
+          <div class="db-srv"><div class="db-srv-label">Publicité Ads</div><div class="db-srv-bar" style="width:94%"></div><div class="db-srv-val">94%</div></div>
+          <div class="db-srv"><div class="db-srv-label">SEO organique</div><div class="db-srv-bar" style="width:76%"></div><div class="db-srv-val">76%</div></div>
         </div>
       </div>
     </div>
@@ -441,227 +550,122 @@ footer{background:var(--text);padding:72px 5% 36px}
 <section class="sec" id="equipe" style="background:var(--bg2);padding-top:100px;padding-bottom:100px;max-width:none">
   <div style="max-width:1400px;margin:0 auto;padding:0 5%">
   <div class="sec-hdr rv">
-    <div><div class="sec-tag">Notre équipe</div><h2 class="sec-title">Les experts<br>qui font la <em>différence</em></h2></div>
-    <p class="sec-desc">Une équipe multidisciplinaire dédiée à votre performance marketing.</p>
+    <div><div class="sec-tag">Notre équipe</div><h2 class="sec-title">Des experts.<br><em>Pas des généralistes.</em></h2></div>
+    <p class="sec-desc">Une équipe multidisciplinaire, sélectionnée pour son expertise terrain et sa maîtrise des outils IA de dernière génération.</p>
   </div>
   <div class="team-grid rv">
 
-    <!-- HÉDI — Media Buyer -->
+    <!-- HÉDI -->
     <div class="team-card">
-      <div class="team-card-photo" style="background:linear-gradient(160deg,#1a2a4a 0%,#243860 100%)">
-        <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="bgH3" cx="40%" cy="20%" r="80%"><stop offset="0%" stop-color="#2a3e6a"/><stop offset="100%" stop-color="#0e1a30"/></radialGradient>
-    <radialGradient id="skH3" cx="45%" cy="35%" r="65%"><stop offset="0%" stop-color="#d4a878"/><stop offset="60%" stop-color="#b88a5a"/><stop offset="100%" stop-color="#9a7040"/></radialGradient>
-    <radialGradient id="cheekH" cx="50%" cy="60%" r="50%"><stop offset="0%" stop-color="#c8906a" stop-opacity=".35"/><stop offset="100%" stop-color="#c8906a" stop-opacity="0"/></radialGradient>
-    <linearGradient id="suitH" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1e3060"/><stop offset="100%" stop-color="#0e1a3a"/></linearGradient>
-    <linearGradient id="shirtH" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#f5f5f8"/><stop offset="100%" stop-color="#e0e0e8"/></linearGradient>
-    <filter id="softH"><feGaussianBlur stdDeviation="1.2"/></filter>
-    <clipPath id="cH3"><rect width="200" height="220"/></clipPath>
-  </defs>
-  <!-- fond dégradé bleu nuit avec cercles déco -->
-  <rect width="200" height="220" fill="url(#bgH3)"/>
-  <circle cx="170" cy="30" r="55" fill="white" fill-opacity=".04"/>
-  <circle cx="30" cy="190" r="40" fill="white" fill-opacity=".04"/>
-  <!-- épaules + costume -->
-  <path d="M-10 280 Q30 200 68 178 Q84 166 100 162 Q116 166 132 178 Q170 200 210 280Z" fill="url(#suitH)" clip-path="url(#cH3)"/>
-  <!-- col costume gauche/droite -->
-  <path d="M68 178 Q84 166 100 162 L93 220 L30 220Z" fill="#162850" clip-path="url(#cH3)"/>
-  <path d="M132 178 Q116 166 100 162 L107 220 L170 220Z" fill="#162850" clip-path="url(#cH3)"/>
-  <!-- chemise blanche + cravate dorée -->
-  <path d="M86 176 Q93 164 100 161 Q107 164 114 176 L111 185 L100 180 L89 185Z" fill="url(#shirtH)" clip-path="url(#cH3)"/>
-  <path d="M98 163 L100 158 L102 163 L100.5 220 L99.5 220Z" fill="#B8935A" clip-path="url(#cH3)"/>
-  <path d="M99 173 L100 178 L101 173" fill="#9a7a3a" clip-path="url(#cH3)"/>
-  <!-- cou -->
-  <rect x="88" y="148" width="24" height="20" rx="6" fill="url(#skH3)" clip-path="url(#cH3)"/>
-  <!-- tête — forme naturelle -->
-  <path d="M64 105 Q62 78 68 65 Q76 46 100 44 Q124 46 132 65 Q138 78 136 105 Q136 132 128 142 Q116 154 100 156 Q84 154 72 142 Q64 132 64 105Z" fill="url(#skH3)"/>
-  <!-- ombre mâchoire -->
-  <path d="M72 130 Q80 148 100 152 Q120 148 128 130" fill="rgba(0,0,0,.12)" filter="url(#softH)" clip-path="url(#cH3)"/>
-  <!-- cheveux brun foncé structurés coupe classique -->
-  <path d="M64 86 Q62 62 76 52 Q88 42 100 41 Q112 42 124 52 Q138 62 136 86 Q130 60 100 58 Q70 60 64 86Z" fill="#1e0f06"/>
-  <path d="M64 86 Q60 94 62 110" stroke="#1e0f06" stroke-width="9" fill="none" stroke-linecap="round" clip-path="url(#cH3)"/>
-  <path d="M136 86 Q140 94 138 110" stroke="#1e0f06" stroke-width="9" fill="none" stroke-linecap="round" clip-path="url(#cH3)"/>
-  <!-- sourcils marqués -->
-  <path d="M76 84 Q85 80 94 82" stroke="#1a0c04" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <path d="M106 82 Q115 80 124 84" stroke="#1a0c04" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <!-- yeux avec détail -->
-  <path d="M74 98 Q84 91 94 98 Q84 105 74 98Z" fill="white" clip-path="url(#cH3)"/>
-  <path d="M106 98 Q116 91 126 98 Q116 105 106 98Z" fill="white" clip-path="url(#cH3)"/>
-  <circle cx="84" cy="97" r="5.5" fill="#1a0c04"/>
-  <circle cx="116" cy="97" r="5.5" fill="#1a0c04"/>
-  <circle cx="82" cy="95" r="2" fill="white" opacity=".85"/>
-  <circle cx="114" cy="95" r="2" fill="white" opacity=".85"/>
-  <!-- paupières supérieures -->
-  <path d="M74 98 Q84 91 94 98" stroke="#1a0c04" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-  <path d="M106 98 Q116 91 126 98" stroke="#1a0c04" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-  <!-- nez -->
-  <path d="M98 105 Q96 114 92 118 Q96 120 100 120 Q104 120 108 118 Q104 114 102 105Z" fill="rgba(0,0,0,.12)" clip-path="url(#cH3)"/>
-  <!-- joues légères -->
-  <ellipse cx="78" cy="118" rx="12" ry="8" fill="url(#cheekH)"/>
-  <ellipse cx="122" cy="118" rx="12" ry="8" fill="url(#cheekH)"/>
-  <!-- bouche sourire discret -->
-  <path d="M88 128 Q100 136 112 128" stroke="#8a5030" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <path d="M88 128 Q90 130 92 128" fill="none"/>
-  <!-- barbe courte élégante -->
-  <path d="M76 126 Q80 138 100 142 Q120 138 124 126 Q116 134 100 136 Q84 134 76 126Z" fill="rgba(20,10,5,.18)" clip-path="url(#cH3)"/>
-  <!-- badge doré discret sur costume -->
-  <circle cx="76" cy="190" r="5" fill="#B8935A" opacity=".6" clip-path="url(#cH3)"/>
-        </svg>
-        <div class="team-card-overlay"></div>
-      </div>
+        <div class="team-avatar" style="background:linear-gradient(160deg,#162040,#0a1430)">
+          <svg class="av-silhouette" viewBox="0 0 120 80" fill="none"><ellipse cx="60" cy="20" rx="22" ry="22" fill="white"/><path d="M10 80 Q30 52 60 55 Q90 52 110 80Z" fill="white"/></svg>
+          <div class="av-deco" style="width:160px;height:160px;background:#2a4a8a;top:-30px;right:-30px"></div>
+          <div class="av-deco" style="width:100px;height:100px;background:#0e2060;bottom:-20px;left:-20px"></div>
+          <div class="av-circle" style="background:linear-gradient(135deg,#2a4a8a,#0e2060)">
+            <span class="av-initial">H</span>
+          </div>
+        </div>
       <div class="team-card-body">
-        <div class="team-card-name">Hédi</div>
+        <div class="team-card-name">Hédi Mansouri</div>
         <div class="team-card-role">Media Buyer &amp; Performance</div>
-        <div class="team-card-bio">Maître du ROI publicitaire. Hédi planifie et optimise chaque euro de votre budget média avec une précision chirurgicale et une obsession pour les résultats mesurables.</div>
-        <div class="team-card-tags"><span class="team-card-tag">Meta Ads</span><span class="team-card-tag">Programmatic</span><span class="team-card-tag">A/B Testing</span></div>
+        <div class="team-exp">7 ans d'expérience · +50 campagnes pilotées</div>
+        <div class="team-card-bio">Spécialiste de la performance publicitaire, Hédi maximise chaque euro investi sur Meta, Google et les réseaux programmatiques grâce à une optimisation continue et une lecture précise des données.</div>
+        <div class="team-card-tags"><span class="team-card-tag">Meta Ads</span><span class="team-card-tag">Google Ads</span><span class="team-card-tag">Programmatic</span><span class="team-card-tag">A/B Testing</span></div>
       </div>
     </div>
 
-    <!-- SAMI — SEO -->
+    <!-- SAMI -->
     <div class="team-card">
-      <div class="team-card-photo" style="background:linear-gradient(160deg,#1a3a1a 0%,#2a5a2a 100%)">
-        <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="bgS3" cx="60%" cy="25%" r="80%"><stop offset="0%" stop-color="#2a4a2a"/><stop offset="100%" stop-color="#0e2010"/></radialGradient>
-    <radialGradient id="skS3" cx="45%" cy="35%" r="65%"><stop offset="0%" stop-color="#e8b888"/><stop offset="60%" stop-color="#c89860"/><stop offset="100%" stop-color="#a87840"/></radialGradient>
-    <radialGradient id="cheekS" cx="50%" cy="60%" r="50%"><stop offset="0%" stop-color="#d09060" stop-opacity=".4"/><stop offset="100%" stop-color="#d09060" stop-opacity="0"/></radialGradient>
-    <linearGradient id="hoodieS" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2a5030"/><stop offset="100%" stop-color="#1a3820"/></linearGradient>
-    <filter id="softS"><feGaussianBlur stdDeviation="1.4"/></filter>
-    <clipPath id="cS3"><rect width="200" height="220"/></clipPath>
-  </defs>
-  <!-- fond forêt profonde avec déco -->
-  <rect width="200" height="220" fill="url(#bgS3)"/>
-  <circle cx="160" cy="50" r="70" fill="white" fill-opacity=".03"/>
-  <path d="M0 160 Q50 140 100 155 Q150 140 200 160 L200 220 L0 220Z" fill="rgba(255,255,255,.04)"/>
-  <!-- hoodie vert foncé -->
-  <path d="M-10 280 Q30 205 65 182 Q82 170 100 166 Q118 170 135 182 Q170 205 210 280Z" fill="url(#hoodieS)" clip-path="url(#cS3)"/>
-  <!-- capuche arrière -->
-  <path d="M65 182 Q82 170 100 166 Q118 170 135 182 Q130 175 120 172 Q110 168 100 167 Q90 168 80 172 Q70 175 65 182Z" fill="#223c24" clip-path="url(#cS3)"/>
-  <!-- col en V hoodie -->
-  <path d="M88 180 Q94 168 100 165 Q106 168 112 180 L100 176Z" fill="#1e3820" clip-path="url(#cS3)"/>
-  <!-- t-shirt blanc underneath -->
-  <path d="M90 179 Q95 170 100 167 Q105 170 110 179 L100 176Z" fill="#f0f0ec" clip-path="url(#cS3)"/>
-  <!-- cou -->
-  <rect x="89" y="149" width="22" height="22" rx="6" fill="url(#skS3)" clip-path="url(#cS3)"/>
-  <!-- tête -->
-  <path d="M65 107 Q63 80 70 67 Q79 49 100 46 Q121 49 130 67 Q137 80 135 107 Q135 134 126 144 Q114 156 100 158 Q86 156 74 144 Q65 134 65 107Z" fill="url(#skS3)"/>
-  <!-- ombre sous mâchoire -->
-  <path d="M74 132 Q82 150 100 154 Q118 150 126 132" fill="rgba(0,0,0,.14)" filter="url(#softS)" clip-path="url(#cS3)"/>
-  <!-- cheveux noirs très courts undercut -->
-  <path d="M65 90 Q64 64 78 54 Q90 44 100 43 Q110 44 122 54 Q136 64 135 90 Q128 62 100 60 Q72 62 65 90Z" fill="#0a0a0a"/>
-  <path d="M65 90 Q62 98 64 112" stroke="#0a0a0a" stroke-width="8" fill="none" stroke-linecap="round" clip-path="url(#cS3)"/>
-  <path d="M135 90 Q138 98 136 112" stroke="#0a0a0a" stroke-width="8" fill="none" stroke-linecap="round" clip-path="url(#cS3)"/>
-  <!-- dégradé côtés undercut -->
-  <path d="M65 90 Q63 100 65 112 Q68 90 65 90Z" fill="#1a1a1a" clip-path="url(#cS3)"/>
-  <!-- sourcils épais naturels -->
-  <path d="M76 87 Q86 82 95 84" stroke="#0a0808" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-  <path d="M105 84 Q114 82 124 87" stroke="#0a0808" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-  <!-- yeux en amande -->
-  <path d="M75 100 Q85 93 95 100 Q85 107 75 100Z" fill="white"/>
-  <path d="M105 100 Q115 93 125 100 Q115 107 105 100Z" fill="white"/>
-  <circle cx="85" cy="99" r="5.8" fill="#0a0808"/>
-  <circle cx="115" cy="99" r="5.8" fill="#0a0808"/>
-  <circle cx="83" cy="97" r="2.2" fill="white" opacity=".9"/>
-  <circle cx="113" cy="97" r="2.2" fill="white" opacity=".9"/>
-  <path d="M75 100 Q85 93 95 100" stroke="#0a0808" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-  <path d="M105 100 Q115 93 125 100" stroke="#0a0808" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-  <!-- nez fort bien dessiné -->
-  <path d="M97 108 Q94 120 90 123 Q95 126 100 126 Q105 126 110 123 Q106 120 103 108Z" fill="rgba(0,0,0,.11)"/>
-  <!-- joues -->
-  <ellipse cx="76" cy="118" rx="13" ry="9" fill="url(#cheekS)"/>
-  <ellipse cx="124" cy="118" rx="13" ry="9" fill="url(#cheekS)"/>
-  <!-- sourire chaleureux -->
-  <path d="M87 130 Q100 140 113 130 Q107 136 100 137 Q93 136 87 130Z" fill="#904030" clip-path="url(#cS3)"/>
-  <path d="M87 130 Q100 138 113 130" stroke="#7a3020" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-  <!-- fossette légère -->
-  <circle cx="87" cy="131" r="1.5" fill="rgba(0,0,0,.12)"/>
-  <circle cx="113" cy="131" r="1.5" fill="rgba(0,0,0,.12)"/>
-  <!-- boucle d'oreille petite -->
-  <circle cx="65" cy="113" r="3" fill="#B8935A" clip-path="url(#cS3)"/>
-  <circle cx="65" cy="113" r="1.5" fill="#e0b870" clip-path="url(#cS3)"/>
-        </svg>
-        <div class="team-card-overlay"></div>
-      </div>
+        <div class="team-avatar" style="background:linear-gradient(160deg,#102810,#081808)">
+          <svg class="av-silhouette" viewBox="0 0 120 80" fill="none"><ellipse cx="60" cy="20" rx="22" ry="22" fill="white"/><path d="M10 80 Q30 52 60 55 Q90 52 110 80Z" fill="white"/></svg>
+          <div class="av-deco" style="width:160px;height:160px;background:#1a6a2a;top:-30px;right:-30px"></div>
+          <div class="av-deco" style="width:100px;height:100px;background:#0a4010;bottom:-20px;left:-20px"></div>
+          <div class="av-circle" style="background:linear-gradient(135deg,#1a6a2a,#0a4010)">
+            <span class="av-initial">S</span>
+          </div>
+        </div>
       <div class="team-card-body">
-        <div class="team-card-name">Sami</div>
+        <div class="team-card-name">Sami Ben Youssef</div>
         <div class="team-card-role">SEO &amp; Growth Manager</div>
-        <div class="team-card-bio">Expert en acquisition organique. Sami construit des architectures SEO haute performance et transforme la visibilité en trafic qualifié et en leads concrets.</div>
-        <div class="team-card-tags"><span class="team-card-tag">SEO Technique</span><span class="team-card-tag">Contenu</span><span class="team-card-tag">Growth Hacking</span></div>
+        <div class="team-exp">6 ans d'expérience · 80+ sites optimisés</div>
+        <div class="team-card-bio">Expert en acquisition organique, Sami conçoit des architectures SEO techniques à fort impact et déploie des stratégies de contenu qui transforment le trafic en leads qualifiés et en revenus mesurables.</div>
+        <div class="team-card-tags"><span class="team-card-tag">SEO Technique</span><span class="team-card-tag">Content Strategy</span><span class="team-card-tag">Link Building</span></div>
       </div>
     </div>
 
-    <!-- NAËL — Data -->
+    <!-- NAËL -->
     <div class="team-card">
-      <div class="team-card-photo" style="background:linear-gradient(160deg,#2a1a3a 0%,#3a1a5a 100%)">
-        <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="bgN3" cx="40%" cy="20%" r="80%"><stop offset="0%" stop-color="#3a2060"/><stop offset="100%" stop-color="#18083a"/></radialGradient>
-    <radialGradient id="skN3" cx="48%" cy="38%" r="62%"><stop offset="0%" stop-color="#e8c898"/><stop offset="55%" stop-color="#c8a070"/><stop offset="100%" stop-color="#a88050"/></radialGradient>
-    <radialGradient id="cheekN" cx="50%" cy="55%" r="50%"><stop offset="0%" stop-color="#d0a060" stop-opacity=".3"/><stop offset="100%" stop-color="#d0a060" stop-opacity="0"/></radialGradient>
-    <linearGradient id="techN" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3a1a5a"/><stop offset="50%" stop-color="#2a0e48"/><stop offset="100%" stop-color="#1a0830"/></linearGradient>
-    <filter id="softN"><feGaussianBlur stdDeviation="1.3"/></filter>
-    <clipPath id="cN3"><rect width="200" height="220"/></clipPath>
-  </defs>
-  <!-- fond violet tech avec lignes déco -->
-  <rect width="200" height="220" fill="url(#bgN3)"/>
-  <circle cx="40" cy="40" r="60" fill="white" fill-opacity=".04"/>
-  <circle cx="180" cy="200" r="70" fill="#B8935A" fill-opacity=".06"/>
-  <!-- lignes circuit board déco -->
-  <path d="M20 50 H60 V80 H140 V60 H180" stroke="rgba(184,147,90,.15)" stroke-width="1.5" fill="none"/>
-  <path d="M0 140 H40 V170 H80" stroke="rgba(184,147,90,.12)" stroke-width="1.5" fill="none"/>
-  <circle cx="60" cy="80" r="3" fill="#B8935A" fill-opacity=".25"/>
-  <circle cx="140" cy="60" r="3" fill="#B8935A" fill-opacity=".25"/>
-  <!-- veste tech / bomber -->
-  <path d="M-10 280 Q28 208 66 184 Q83 172 100 168 Q117 172 134 184 Q172 208 210 280Z" fill="url(#techN)" clip-path="url(#cN3)"/>
-  <!-- détails veste — coutures -->
-  <path d="M66 184 Q83 172 100 168 L97 220 L30 220Z" fill="#2a0e48" clip-path="url(#cN3)"/>
-  <path d="M134 184 Q117 172 100 168 L103 220 L170 220Z" fill="#2a0e48" clip-path="url(#cN3)"/>
-  <!-- col roulé -->
-  <path d="M84 180 Q92 166 100 163 Q108 166 116 180 Q108 175 100 173 Q92 175 84 180Z" fill="#3a1260" clip-path="url(#cN3)"/>
-  <!-- cou -->
-  <rect x="89" y="150" width="22" height="20" rx="6" fill="url(#skN3)" clip-path="url(#cN3)"/>
-  <!-- tête — légèrement plus longue, intellectuel -->
-  <path d="M62 108 Q60 80 68 66 Q78 48 100 45 Q122 48 132 66 Q140 80 138 108 Q137 136 128 146 Q115 158 100 160 Q85 158 72 146 Q63 136 62 108Z" fill="url(#skN3)"/>
-  <!-- ombre mâchoire -->
-  <path d="M72 134 Q80 152 100 156 Q120 152 128 134" fill="rgba(0,0,0,.13)" filter="url(#softN)" clip-path="url(#cN3)"/>
-  <!-- cheveux châtain clair légèrement ondulés mi-longs -->
-  <path d="M62 92 Q60 64 76 54 Q90 44 100 43 Q110 44 124 54 Q140 64 138 92 Q134 62 100 60 Q66 62 62 92Z" fill="#7a5020"/>
-  <path d="M62 92 Q56 108 54 140 Q54 160 58 176" stroke="#7a5020" stroke-width="18" fill="none" stroke-linecap="round" clip-path="url(#cN3)"/>
-  <path d="M138 92 Q144 108 146 140 Q146 160 142 176" stroke="#7a5020" stroke-width="18" fill="none" stroke-linecap="round" clip-path="url(#cN3)"/>
-  <!-- mèche qui tombe sur le front -->
-  <path d="M80 60 Q76 72 74 84" stroke="#7a5020" stroke-width="12" fill="none" stroke-linecap="round" clip-path="url(#cN3)"/>
-  <!-- lunettes fines -->
-  <rect x="71" y="92" width="24" height="16" rx="8" stroke="#B8935A" stroke-width="2" fill="rgba(255,255,255,.08)"/>
-  <rect x="105" y="92" width="24" height="16" rx="8" stroke="#B8935A" stroke-width="2" fill="rgba(255,255,255,.08)"/>
-  <line x1="95" y1="100" x2="105" y2="100" stroke="#B8935A" stroke-width="1.8"/>
-  <line x1="71" y1="100" x2="63" y2="100" stroke="#B8935A" stroke-width="1.8"/>
-  <line x1="129" y1="100" x2="137" y2="100" stroke="#B8935A" stroke-width="1.8"/>
-  <!-- sourcils fins intellectuels -->
-  <path d="M74 88 Q83 85 93 87" stroke="#5a3a10" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  <path d="M107 87 Q117 85 126 88" stroke="#5a3a10" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  <!-- yeux derrière les lunettes -->
-  <circle cx="83" cy="100" r="5" fill="#1a3020"/>
-  <circle cx="117" cy="100" r="5" fill="#1a3020"/>
-  <circle cx="81.5" cy="98" r="1.8" fill="white" opacity=".85"/>
-  <circle cx="115.5" cy="98" r="1.8" fill="white" opacity=".85"/>
-  <!-- nez fin -->
-  <path d="M97 110 Q95 120 92 123 Q96 126 100 126 Q104 126 108 123 Q105 120 103 110Z" fill="rgba(0,0,0,.1)"/>
-  <!-- joues -->
-  <ellipse cx="76" cy="120" rx="12" ry="8" fill="url(#cheekN)"/>
-  <ellipse cx="124" cy="120" rx="12" ry="8" fill="url(#cheekN)"/>
-  <!-- sourire réfléchi discret -->
-  <path d="M89 131 Q100 139 111 131" stroke="#885030" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <!-- légère barbe de 3 jours -->
-  <path d="M76 128 Q82 144 100 148 Q118 144 124 128 Q118 138 100 140 Q82 138 76 128Z" fill="rgba(100,60,20,.15)" clip-path="url(#cN3)"/>
-        </svg>
-        <div class="team-card-overlay"></div>
-      </div>
+        <div class="team-avatar" style="background:linear-gradient(160deg,#201030,#140820)">
+          <svg class="av-silhouette" viewBox="0 0 120 80" fill="none"><ellipse cx="60" cy="20" rx="22" ry="22" fill="white"/><path d="M10 80 Q30 52 60 55 Q90 52 110 80Z" fill="white"/></svg>
+          <div class="av-deco" style="width:160px;height:160px;background:#5a1a8a;top:-30px;right:-30px"></div>
+          <div class="av-deco" style="width:100px;height:100px;background:#2a0860;bottom:-20px;left:-20px"></div>
+          <div class="av-circle" style="background:linear-gradient(135deg,#5a1a8a,#2a0860)">
+            <span class="av-initial">N</span>
+          </div>
+        </div>
       <div class="team-card-body">
-        <div class="team-card-name">Naël</div>
+        <div class="team-card-name">Naël Dridi</div>
         <div class="team-card-role">Data &amp; Analytics Lead</div>
-        <div class="team-card-bio">Le pilote de la data. Naël instrumente vos tunnels, modélise l'attribution et livre des tableaux de bord qui transforment vos données brutes en décisions stratégiques.</div>
-        <div class="team-card-tags"><span class="team-card-tag">GA4</span><span class="team-card-tag">Attribution</span><span class="team-card-tag">Dashboards</span></div>
+        <div class="team-exp">8 ans d'expérience · GA4 Certified</div>
+        <div class="team-card-bio">Data analyst de haut niveau, Naël instrumente les tunnels de conversion, modélise les attributions multi-touch et livre des tableaux de bord actionnables qui transforment vos données en décisions stratégiques.</div>
+        <div class="team-card-tags"><span class="team-card-tag">GA4</span><span class="team-card-tag">BigQuery</span><span class="team-card-tag">Attribution</span><span class="team-card-tag">Looker</span></div>
+      </div>
+    </div>
+
+    <!-- LINA -->
+    <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(160deg,#301510,#200c08)">
+          <svg class="av-silhouette" viewBox="0 0 120 80" fill="none"><ellipse cx="60" cy="20" rx="22" ry="22" fill="white"/><path d="M10 80 Q30 52 60 55 Q90 52 110 80Z" fill="white"/></svg>
+          <div class="av-deco" style="width:160px;height:160px;background:#8a3a1a;top:-30px;right:-30px"></div>
+          <div class="av-deco" style="width:100px;height:100px;background:#602010;bottom:-20px;left:-20px"></div>
+          <div class="av-circle" style="background:linear-gradient(135deg,#8a3a1a,#602010)">
+            <span class="av-initial">L</span>
+          </div>
+        </div>
+      <div class="team-card-body">
+        <div class="team-card-name">Lina Amara</div>
+        <div class="team-card-role">Copywriter &amp; Brand Voice</div>
+        <div class="team-exp">5 ans d'expérience · FR / AR / EN</div>
+        <div class="team-card-bio">Créatrice de contenu trilingue, Lina forge des univers de marque cohérents et des messages à fort pouvoir de conversion — du post social à la landing page, du storytelling à la campagne e-mail.</div>
+        <div class="team-card-tags"><span class="team-card-tag">Copywriting</span><span class="team-card-tag">Brand Voice</span><span class="team-card-tag">Email</span><span class="team-card-tag">Storytelling</span></div>
+      </div>
+    </div>
+
+    <!-- RAMI -->
+    <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(160deg,#103030,#082020)">
+          <svg class="av-silhouette" viewBox="0 0 120 80" fill="none"><ellipse cx="60" cy="20" rx="22" ry="22" fill="white"/><path d="M10 80 Q30 52 60 55 Q90 52 110 80Z" fill="white"/></svg>
+          <div class="av-deco" style="width:160px;height:160px;background:#2a6a6a;top:-30px;right:-30px"></div>
+          <div class="av-deco" style="width:100px;height:100px;background:#0a4040;bottom:-20px;left:-20px"></div>
+          <div class="av-circle" style="background:linear-gradient(135deg,#2a6a6a,#0a4040)">
+            <span class="av-initial">R</span>
+          </div>
+        </div>
+      <div class="team-card-body">
+        <div class="team-card-name">Rami Khalil</div>
+        <div class="team-card-role">Brand Designer &amp; Creative</div>
+        <div class="team-exp">6 ans d'expérience · 40+ identités créées</div>
+        <div class="team-card-bio">Directeur artistique polyvalent, Rami conçoit des identités visuelles distinctives et des supports de communication percutants — print, digital, motion design — qui incarnent la stratégie de marque de vos clients.</div>
+        <div class="team-card-tags"><span class="team-card-tag">Identité visuelle</span><span class="team-card-tag">UI Design</span><span class="team-card-tag">Motion</span></div>
+      </div>
+    </div>
+
+    <!-- YASMINE -->
+    <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(160deg,#2a1a08,#180c04)">
+          <svg class="av-silhouette" viewBox="0 0 120 80" fill="none"><ellipse cx="60" cy="20" rx="22" ry="22" fill="white"/><path d="M10 80 Q30 52 60 55 Q90 52 110 80Z" fill="white"/></svg>
+          <div class="av-deco" style="width:160px;height:160px;background:#6a4a1a;top:-30px;right:-30px"></div>
+          <div class="av-deco" style="width:100px;height:100px;background:#402a08;bottom:-20px;left:-20px"></div>
+          <div class="av-circle" style="background:linear-gradient(135deg,#6a4a1a,#402a08)">
+            <span class="av-initial">Y</span>
+          </div>
+        </div>
+      <div class="team-card-body">
+        <div class="team-card-name">Yasmine Toumi</div>
+        <div class="team-card-role">Community Manager &amp; Influence</div>
+        <div class="team-exp">4 ans d'expérience · 200k+ abonnés gérés</div>
+        <div class="team-card-bio">Experte en gestion de communautés et stratégie d'influence, Yasmine orchestre les partenariats creators, anime les réseaux sociaux avec authenticité et pilote les campagnes UGC à fort retour d'engagement.</div>
+        <div class="team-card-tags"><span class="team-card-tag">Instagram</span><span class="team-card-tag">TikTok</span><span class="team-card-tag">Influence</span><span class="team-card-tag">UGC</span></div>
       </div>
     </div>
 
@@ -685,7 +689,7 @@ footer{background:var(--text);padding:72px 5% 36px}
         <div class="fc-badge">Fondatrice &amp; CEO</div>
       </div>
       <div class="fc-info">
-        <div class="fc-tag-role">Co-fondatrice · NiceAgents</div>
+        <div class="fc-tag-role">Fondatrice &amp; CEO · NiceAgents</div>
         <div class="fc-name">Chiraz Gharbi</div>
         <div class="fc-sub">Directrice Marketing · Nice · Paris · Tunis</div>
         <div class="fc-quote">«&nbsp;À une nouvelle dimension du marketing, augmentée grâce à l'IA. Votre croissance, notre obsession.&nbsp;»</div>
@@ -740,6 +744,43 @@ footer{background:var(--text);padding:72px 5% 36px}
   </div>
 </div>
 
+
+<!-- VOICE COMMAND -->
+<section class="voice-sec" id="vocal">
+  <div class="voice-in">
+    <div class="rv">
+      <div class="sec-tag">Technologie exclusive</div>
+      <h2 class="sec-title">Naviguez<br>à la <em>voix</em></h2>
+      <p style="font-size:.95rem;color:var(--text2);line-height:1.8;font-weight:300;margin:20px 0 28px;max-width:420px">NiceAgents est l'une des premières agences à intégrer la <strong style="color:var(--text)">commande vocale</strong> directement dans son site. Dites simplement ce que vous voulez, et le site s'exécute instantanément.</p>
+      <div class="voice-feature-list">
+        <div class="vf"><div class="vf-dot"></div><div class="vf-text"><strong>Zéro clic nécessaire</strong> — naviguez mains libres sur l'intégralité du site</div></div>
+        <div class="vf"><div class="vf-dot"></div><div class="vf-text"><strong>Français naturel</strong> — pas de syntaxe rigide, parlez normalement</div></div>
+        <div class="vf"><div class="vf-dot"></div><div class="vf-text"><strong>IA de reconnaissance</strong> — powered by Web Speech API avec 3 alternatives analysées</div></div>
+        <div class="vf"><div class="vf-dot"></div><div class="vf-text"><strong>Respect de la vie privée</strong> — aucun audio stocké, traitement 100% local dans le navigateur</div></div>
+      </div>
+      <div style="margin-top:28px">
+        <p style="font-size:.8rem;color:var(--text3);font-weight:300">Cliquez sur le bouton microphone <strong style="color:var(--text)">🎙</strong> en bas à droite de votre écran, puis prononcez l'une des commandes disponibles.</p>
+      </div>
+    </div>
+    <div class="rv2">
+      <div class="voice-terminal">
+        <div class="voice-header">
+          <div class="vdot r"></div><div class="vdot y"></div><div class="vdot g"></div>
+          <div class="voice-title-bar">NiceAgents — Commandes vocales disponibles</div>
+        </div>
+        <div class="vcmd"><span class="vcmd-icon">🎙</span><span class="vcmd-key">"audit"</span><span class="vcmd-arrow">→</span><span class="vcmd-action">Aller à la section Audit gratuit</span></div>
+        <div class="vcmd"><span class="vcmd-icon">🎙</span><span class="vcmd-key">"services"</span><span class="vcmd-arrow">→</span><span class="vcmd-action">Aller à la section Services</span></div>
+        <div class="vcmd"><span class="vcmd-icon">🎙</span><span class="vcmd-key">"équipe"</span><span class="vcmd-arrow">→</span><span class="vcmd-action">Voir notre équipe d'experts</span></div>
+        <div class="vcmd"><span class="vcmd-icon">🎙</span><span class="vcmd-key">"fondatrice"</span><span class="vcmd-arrow">→</span><span class="vcmd-action">Aller à la section Fondatrice</span></div>
+        <div class="vcmd"><span class="vcmd-icon">🎙</span><span class="vcmd-key">"packs" / "tarifs"</span><span class="vcmd-arrow">→</span><span class="vcmd-action">Voir les offres &amp; tarifs</span></div>
+        <div class="vcmd"><span class="vcmd-icon">🎙</span><span class="vcmd-key">"connexion"</span><span class="vcmd-arrow">→</span><span class="vcmd-action">Ouvrir la connexion espace client</span></div>
+        <div class="vcmd"><span class="vcmd-icon">🎙</span><span class="vcmd-key">"résultats"</span><span class="vcmd-arrow">→</span><span class="vcmd-action">Voir nos résultats &amp; chiffres</span></div>
+        <div class="vcmd"><span class="vcmd-icon">🎙</span><span class="vcmd-key">"haut"</span><span class="vcmd-arrow">→</span><span class="vcmd-action">Remonter en haut de la page</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CITIES -->
 <section class="sec" id="villes">
   <div class="sec-hdr rv">
@@ -789,6 +830,93 @@ footer{background:var(--text);padding:72px 5% 36px}
     <a href="mailto:contact@niceagents.fr" class="btn-p" style="font-size:1rem;padding:18px 52px;">Demander mon audit gratuit →</a>
   </div>
 </div>
+
+
+<!-- PACKS -->
+<section class="packs-bg" id="packs">
+  <div class="packs-in">
+    <div class="sec-hdr rv">
+      <div>
+        <div class="sec-tag">Nos offres</div>
+        <h2 class="sec-title">Choisissez le pack<br>adapté à vos <em>ambitions</em></h2>
+      </div>
+      <p class="sec-desc">Des offres claires, transparentes, sans frais cachés. Tout est personnalisable selon vos objectifs.</p>
+    </div>
+    <div class="packs-grid rv">
+
+      <!-- STARTER -->
+      <div class="pack">
+        <div class="pack-badge">Starter</div>
+        <div class="pack-name">Lancement</div>
+        <div class="pack-tagline">Pour démarrer votre présence digitale avec les bons fondamentaux et une exécution irréprochable.</div>
+        <div class="pack-price">
+          <div class="pack-price-label">À partir de</div>
+          <div class="pack-price-val">890€</div>
+          <div class="pack-price-note">/ mois · sans engagement · audit gratuit inclus</div>
+        </div>
+        <ul class="pack-features">
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Stratégie social media (2 réseaux)</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>8 publications / mois (visuels + copys)</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Audit SEO technique initial</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rapport de performance mensuel</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Accès espace client NiceAgents</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Support par email 5j/7</span></li>
+        </ul>
+        <a href="#contact" class="pack-cta pack-cta-s">Démarrer →</a>
+      </div>
+
+      <!-- GROWTH - FEATURED -->
+      <div class="pack pack-featured">
+        <div class="pack-badge">⭐ Le plus choisi</div>
+        <div class="pack-name">Growth</div>
+        <div class="pack-tagline">Notre offre phare. Performance, visibilité et croissance mesurable sur tous vos canaux digitaux.</div>
+        <div class="pack-price">
+          <div class="pack-price-label">À partir de</div>
+          <div class="pack-price-val">1 890€</div>
+          <div class="pack-price-note">/ mois · engagement 3 mois · ROI garanti contractuellement</div>
+        </div>
+        <ul class="pack-features">
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tout le pack Starter, amplifié</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Campagnes Ads (Meta + Google) pilotées</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SEO contenu + link building mensuel</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>20 publications / mois + stories</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tableau de bord analytics en temps réel</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Réunion stratégique mensuelle visio</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A/B tests continus sur vos campagnes</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Support prioritaire 6j/7 — réponse &lt; 4h</span></li>
+        </ul>
+        <a href="#contact" class="pack-cta pack-cta-p">Je veux le Growth →</a>
+      </div>
+
+      <!-- 360° -->
+      <div class="pack">
+        <div class="pack-badge">360° Premium</div>
+        <div class="pack-name">Full Service</div>
+        <div class="pack-tagline">Le partenariat total. Digital, print, affichage, TV — NiceAgents pilote l'intégralité de votre communication.</div>
+        <div class="pack-price">
+          <div class="pack-price-label">Sur devis personnalisé</div>
+          <div class="pack-price-val">Sur mesure</div>
+          <div class="pack-price-note">Tarif adapté à votre budget et vos objectifs</div>
+        </div>
+        <ul class="pack-features">
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tout le pack Growth, étendu</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Stratégie 360° Online + Offline</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Campagnes TV · Radio · Print</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Affichage urbain (Nice · Paris · Tunis)</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Identité de marque &amp; brand design</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Chef de projet dédié NiceAgents</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reporting hebdomadaire + accès CEO</span></li>
+          <li class="pf"><svg class="pf-check gold" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#F0E0C0"/><path d="M5 9l3 3 5-5" stroke="#B8935A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SLA premium — disponibilité 7j/7</span></li>
+        </ul>
+        <a href="#contact" class="pack-cta pack-cta-s">Demander un devis →</a>
+      </div>
+
+    </div>
+    <div class="pack-guarantee rv2">
+      <p><strong>Transparence totale.</strong> Nos tarifs sont fermes et sans frais cachés. L'audit gratuit préalable permet de dimensionner l'offre exactement à vos besoins — nous ne sur-vendons pas. Chaque pack est accompagné d'objectifs KPI contractuels et d'un tableau de bord de suivi accessible 24h/24.</p>
+    </div>
+  </div>
+</section>
 
 <!-- FOOTER -->
 <footer>
@@ -916,5 +1044,12 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   });
 });
 </script>
+
+<!-- FAB GROUP -->
+<div class="fab-group">
+  <button class="fab fab-voice" id="voiceFab" title="Commande vocale — cliquez et parlez" aria-label="Commande vocale">🎙</button>
+  <button class="fab fab-top" id="scrollTopBtn" title="Remonter en haut" aria-label="Remonter en haut">↑</button>
+</div>
+<div class="vc-toast" id="vcToast" hidden><span id="vcToastTxt">🎙 En écoute…</span></div>
 </body>
 </html>
